@@ -6,12 +6,14 @@ Alur Aplikasi PinjamYuk
 PinjamYuk memiliki dua bagian utama, yaitu aplikasi pengguna (penyewa) dan dashboard admin.
 
 Alur Pengguna (Penyewa)
+
 Membuka Aplikasi PinjamYuk -> Beranda -> Melihat rekomendasi dan kategori barang
 Katalog Barang -> Mencari dan memilih barang -> Detail Barang -> Melihat foto, deskripsi, harga dan deposit
 Pilih Durasi Penyewaan -> Isi Data Penyewa -> Nama, nomor WhatsApp dan informasi yang diperlukan -> Ajukan Penyewaan
 Pembayaran -> Konfirmasi Admin -> Pesanan diperiksa dan dikonfirmasi -> Penyewaan Berlangsung ->Pengembalian Barang -> Transaksi Selesai
 
 Alur Admin
+
 Dashboard Admin -> Manajemen Produk -> Tambah, edit, hapus dan atur stok barang
 Manajemen Pesanan -> Memeriksa dan mengonfirmasi pesanan -> Manajemen Pembayaran
 Memeriksa dan memverifikasi pembayaran -> Manajemen Pengembalian -> Memeriksa kondisi barang dan deposit -> Data Pelanggan dan Laporan Keuangan
