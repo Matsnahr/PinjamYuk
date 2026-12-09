@@ -16,21 +16,23 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
+
     return Material(
-      color: AppColors.surface,
-      borderRadius: BorderRadius.circular(18),
+      color: c.surface,
+      borderRadius: BorderRadius.circular(20),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         child: Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppColors.cardBorder),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: c.cardBorder),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.03),
-                blurRadius: 10,
+                color: c.cardShadow,
+                blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
             ],
@@ -41,24 +43,39 @@ class ProductCard extends StatelessWidget {
               AspectRatio(
                 aspectRatio: 1.08,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(13),
+                  borderRadius: BorderRadius.circular(14),
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
                       Container(
-                        color: AppColors.background,
+                        color: c.surfaceVariant,
                         child: Image.asset(
                           item.imageAsset,
                           fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) {
-                            return const Center(
+                          errorBuilder: (_, _, _) {
+                            return Center(
                               child: Icon(
                                 Icons.inventory_2_outlined,
                                 size: 40,
-                                color: AppColors.textMuted,
+                                color: c.textMuted,
                               ),
                             );
                           },
+                        ),
+                      ),
+                      IgnorePointer(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              stops: const [0.0, 0.35],
+                              colors: [
+                                Colors.black.withValues(alpha: 0.25),
+                                Colors.transparent,
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                       Positioned(
@@ -71,8 +88,8 @@ class ProductCard extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: item.isAvailable
-                                ? AppColors.success
-                                : AppColors.textSecondary,
+                                ? c.success
+                                : c.textSecondary,
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
@@ -94,15 +111,17 @@ class ProductCard extends StatelessWidget {
                             vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.92),
+                            color: c.isDark
+                                ? c.surface.withValues(alpha: 0.88)
+                                : Colors.white.withValues(alpha: 0.92),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
                             item.category,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.textPrimary,
+                              color: c.textPrimary,
                             ),
                           ),
                         ),
@@ -114,10 +133,10 @@ class ProductCard extends StatelessWidget {
               const SizedBox(height: 10),
               Text(
                 item.name,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: c.textPrimary,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -125,27 +144,27 @@ class ProductCard extends StatelessWidget {
               const SizedBox(height: 4),
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.star_rounded,
                     size: 15,
-                    color: AppColors.warningStar,
+                    color: c.warning,
                   ),
                   const SizedBox(width: 3),
                   Text(
                     item.rating.toStringAsFixed(1),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: c.textPrimary,
                     ),
                   ),
                   const SizedBox(width: 3),
                   Expanded(
                     child: Text(
                       '(${item.rentCount} sewa)',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
-                        color: AppColors.textSecondary,
+                        color: c.textSecondary,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -161,11 +180,11 @@ class ProductCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Text(
+                        Text(
                           'Harga sewa',
                           style: TextStyle(
                             fontSize: 10.5,
-                            color: AppColors.textSecondary,
+                            color: c.textSecondary,
                           ),
                         ),
                         FittedBox(
@@ -177,17 +196,17 @@ class ProductCard extends StatelessWidget {
                             children: [
                               Text(
                                 item.priceLabel,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 14.5,
                                   fontWeight: FontWeight.w800,
-                                  color: AppColors.primary,
+                                  color: c.primary,
                                 ),
                               ),
-                              const Text(
+                              Text(
                                 '/hr',
                                 style: TextStyle(
                                   fontSize: 11,
-                                  color: AppColors.textSecondary,
+                                  color: c.textSecondary,
                                 ),
                               ),
                             ],
@@ -197,18 +216,22 @@ class ProductCard extends StatelessWidget {
                     ),
                   ),
                   Material(
-                    color: AppColors.primarySoft,
-                    shape: const CircleBorder(),
+                    color: c.primarySoft,
+                    borderRadius: BorderRadius.circular(11),
                     child: InkWell(
                       onTap: onAddTap,
-                      customBorder: const CircleBorder(),
-                      child: const SizedBox(
+                      borderRadius: BorderRadius.circular(11),
+                      child: Container(
                         width: 34,
                         height: 34,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(11),
+                          border: Border.all(color: c.primarySoftBorder),
+                        ),
                         child: Icon(
                           Icons.add_rounded,
                           size: 19,
-                          color: AppColors.primary,
+                          color: c.primary,
                         ),
                       ),
                     ),

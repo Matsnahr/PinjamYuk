@@ -15,34 +15,48 @@ class GreetingHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
+
     return Row(
       children: [
         Stack(
           clipBehavior: Clip.none,
           children: [
             Container(
-              width: 44,
-              height: 44,
-              decoration: const BoxDecoration(
-                color: AppColors.avatarBg,
+              width: 46,
+              height: 46,
+              padding: const EdgeInsets.all(2),
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [c.primaryLight, c.success],
+                ),
               ),
-              child: const Icon(
-                Icons.person,
-                color: Colors.white,
-                size: 28,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: c.avatarBg,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: c.surface, width: 1.5),
+                ),
+                child: Icon(
+                  Icons.person,
+                  color: c.isDark ? c.textPrimary : Colors.white,
+                  size: 25,
+                ),
               ),
             ),
             Positioned(
               right: 0,
               bottom: 0,
               child: Container(
-                width: 12,
-                height: 12,
+                width: 13,
+                height: 13,
                 decoration: BoxDecoration(
-                  color: AppColors.success,
+                  color: c.success,
                   shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2),
+                  border: Border.all(color: c.background, width: 2),
                 ),
               ),
             ),
@@ -58,10 +72,10 @@ class GreetingHeader extends StatelessWidget {
                   Flexible(
                     child: Text(
                       'Halo, $userName!',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+                      style: TextStyle(
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w800,
+                        color: c.textPrimary,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -73,24 +87,25 @@ class GreetingHeader extends StatelessWidget {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.primarySoft,
+                      color: c.primarySoft,
                       borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: c.primarySoftBorder),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
                           Icons.check_circle,
                           size: 13,
-                          color: AppColors.primary,
+                          color: c.primary,
                         ),
-                        SizedBox(width: 4),
+                        const SizedBox(width: 4),
                         Text(
                           'Terverifikasi',
                           style: TextStyle(
                             fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.primary,
+                            fontWeight: FontWeight.w700,
+                            color: c.primary,
                           ),
                         ),
                       ],
@@ -99,11 +114,11 @@ class GreetingHeader extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 2),
-              const Text(
+              Text(
                 'Mau pinjam apa hari ini?',
                 style: TextStyle(
                   fontSize: 12.5,
-                  color: AppColors.textSecondary,
+                  color: c.textSecondary,
                 ),
               ),
             ],
@@ -111,23 +126,27 @@ class GreetingHeader extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         Material(
-          color: AppColors.primarySoft,
+          color: isFavoriteActive ? c.dangerSoft : c.primarySoft,
           shape: const CircleBorder(),
           child: InkWell(
             onTap: onWishlistTap,
             customBorder: const CircleBorder(),
             child: Container(
-              width: 40,
-              height: 40,
+              width: 42,
+              height: 42,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.primarySoftBorder),
+                border: Border.all(
+                  color: isFavoriteActive
+                      ? c.danger.withValues(alpha: 0.35)
+                      : c.primarySoftBorder,
+                ),
               ),
               child: Icon(
                 isFavoriteActive
                     ? Icons.favorite_rounded
                     : Icons.favorite_border_rounded,
-                color: AppColors.primary,
+                color: isFavoriteActive ? c.danger : c.primary,
                 size: 20,
               ),
             ),

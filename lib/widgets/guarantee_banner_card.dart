@@ -6,32 +6,34 @@ class GuaranteeBannerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFEEF4FF),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.primarySoftBorder),
+        color: c.primarySoft,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: c.primarySoftBorder),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            width: 44,
-            height: 44,
-            decoration: const BoxDecoration(
-              color: Color(0xFFDCE8FF),
-              shape: BoxShape.circle,
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: c.primary.withValues(alpha: c.isDark ? 0.25 : 0.14),
+              borderRadius: BorderRadius.circular(14),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.verified_user_rounded,
-              color: AppColors.primary,
-              size: 22,
+              color: c.primary,
+              size: 23,
             ),
           ),
           const SizedBox(width: 14),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -40,16 +42,16 @@ class GuaranteeBannerCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
+                    color: c.primary,
                   ),
                 ),
-                SizedBox(height: 4),
+                const SizedBox(height: 4),
                 Text(
                   '100% Inventaris Resmi PinjamYuk - Bersih, Higienis & Siap Pakai untuk kenyamanan Anda.',
                   style: TextStyle(
                     fontSize: 12,
                     height: 1.4,
-                    color: AppColors.textSecondary,
+                    color: c.textSecondary,
                   ),
                 ),
               ],

@@ -15,20 +15,22 @@ class SearchFilterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
+
     return Row(
       children: [
         Expanded(
           child: Container(
-            height: 48,
+            height: 50,
             decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: AppColors.border),
+              color: c.surface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: c.border),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.03),
-                  blurRadius: 10,
-                  offset: const Offset(0, 3),
+                  color: c.cardShadow,
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
@@ -36,27 +38,27 @@ class SearchFilterBar extends StatelessWidget {
               controller: controller,
               onChanged: onChanged,
               textInputAction: TextInputAction.search,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13.5,
-                color: AppColors.textPrimary,
+                color: c.textPrimary,
               ),
               decoration: InputDecoration(
                 hintText: 'Cari barang yang ingin disewa...',
-                hintStyle: const TextStyle(
+                hintStyle: TextStyle(
                   fontSize: 13.5,
-                  color: AppColors.textMuted,
+                  color: c.textMuted,
                 ),
-                prefixIcon: const Icon(
+                prefixIcon: Icon(
                   Icons.search_rounded,
-                  color: AppColors.textMuted,
+                  color: c.textMuted,
                   size: 22,
                 ),
                 suffixIcon: controller.text.isNotEmpty
                     ? IconButton(
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.close_rounded,
                           size: 18,
-                          color: AppColors.textMuted,
+                          color: c.textMuted,
                         ),
                         onPressed: () {
                           controller.clear();
@@ -67,25 +69,38 @@ class SearchFilterBar extends StatelessWidget {
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,
-                  vertical: 13,
+                  vertical: 14,
                 ),
               ),
             ),
           ),
         ),
         const SizedBox(width: 10),
-        Material(
-          color: AppColors.primary,
-          shape: const CircleBorder(),
-          elevation: 2,
-          shadowColor: AppColors.primary.withValues(alpha: 0.35),
-          child: InkWell(
-            onTap: onFilterTap,
-            customBorder: const CircleBorder(),
-            child: const SizedBox(
-              width: 48,
-              height: 48,
-              child: Icon(
+        Container(
+          width: 50,
+          height: 50,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [c.primaryLight, c.primaryDark],
+            ),
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: c.primary.withValues(alpha: 0.30),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Material(
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(16),
+            child: InkWell(
+              onTap: onFilterTap,
+              borderRadius: BorderRadius.circular(16),
+              child: const Icon(
                 Icons.tune_rounded,
                 color: Colors.white,
                 size: 22,

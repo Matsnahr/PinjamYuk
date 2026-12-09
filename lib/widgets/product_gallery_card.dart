@@ -52,10 +52,11 @@ class _ProductGalleryCardState extends State<ProductGalleryCard> {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
     final images = widget.images;
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(22),
       child: AspectRatio(
         aspectRatio: 1.18,
         child: Stack(
@@ -72,11 +73,11 @@ class _ProductGalleryCardState extends State<ProductGalleryCard> {
                   images[index],
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) => Container(
-                    color: AppColors.avatarBg,
-                    child: const Icon(
+                    color: c.surfaceVariant,
+                    child: Icon(
                       Icons.inventory_2_outlined,
                       size: 48,
-                      color: AppColors.textMuted,
+                      color: c.textMuted,
                     ),
                   ),
                 );
@@ -91,7 +92,7 @@ class _ProductGalleryCardState extends State<ProductGalleryCard> {
                     stops: const [0.55, 1.0],
                     colors: [
                       Colors.transparent,
-                      Colors.black.withValues(alpha: 0.45),
+                      Colors.black.withValues(alpha: 0.48),
                     ],
                   ),
                 ),
@@ -110,8 +111,8 @@ class _ProductGalleryCardState extends State<ProductGalleryCard> {
                     ),
                     decoration: BoxDecoration(
                       color: widget.isAvailable
-                          ? const Color(0xFFDCFCE7)
-                          : const Color(0xFFE2E8F0),
+                          ? c.successSoft
+                          : c.surfaceVariant,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -122,8 +123,8 @@ class _ProductGalleryCardState extends State<ProductGalleryCard> {
                           height: 6,
                           decoration: BoxDecoration(
                             color: widget.isAvailable
-                                ? const Color(0xFF16A34A)
-                                : AppColors.textSecondary,
+                                ? c.success
+                                : c.textSecondary,
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -134,8 +135,8 @@ class _ProductGalleryCardState extends State<ProductGalleryCard> {
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             color: widget.isAvailable
-                                ? const Color(0xFF15803D)
-                                : AppColors.textSecondary,
+                                ? c.successText
+                                : c.textSecondary,
                           ),
                         ),
                       ],
@@ -148,7 +149,7 @@ class _ProductGalleryCardState extends State<ProductGalleryCard> {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.92),
+                      color: c.surface.withValues(alpha: 0.90),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -157,15 +158,15 @@ class _ProductGalleryCardState extends State<ProductGalleryCard> {
                         Icon(
                           _categoryIcon(widget.category),
                           size: 13,
-                          color: AppColors.textPrimary,
+                          color: c.textPrimary,
                         ),
                         const SizedBox(width: 4),
                         Text(
                           widget.category,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
+                            color: c.textPrimary,
                           ),
                         ),
                       ],
@@ -177,13 +178,13 @@ class _ProductGalleryCardState extends State<ProductGalleryCard> {
                       width: 32,
                       height: 32,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.95),
+                        color: c.surface.withValues(alpha: 0.92),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.verified_rounded,
                         size: 18,
-                        color: AppColors.primary,
+                        color: c.primary,
                       ),
                     ),
                 ],
@@ -239,7 +240,7 @@ class _ProductGalleryCardState extends State<ProductGalleryCard> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.45),
+                      color: Colors.black.withValues(alpha: 0.50),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Row(

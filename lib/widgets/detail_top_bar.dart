@@ -7,19 +7,25 @@ class DetailTopBar extends StatelessWidget {
     required this.onBackTap,
     required this.onShareTap,
     required this.onProfileTap,
+    this.isDarkMode = false,
+    this.onToggleTheme,
   });
 
   final VoidCallback onBackTap;
   final VoidCallback onShareTap;
   final VoidCallback onProfileTap;
+  final bool isDarkMode;
+  final VoidCallback? onToggleTheme;
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
+
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
+      decoration: BoxDecoration(
+        color: c.surface,
         border: Border(
-          bottom: BorderSide(color: AppColors.cardBorder, width: 1),
+          bottom: BorderSide(color: c.cardBorder, width: 1),
         ),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -27,9 +33,9 @@ class DetailTopBar extends StatelessWidget {
         children: [
           IconButton(
             onPressed: onBackTap,
-            icon: const Icon(
+            icon: Icon(
               Icons.arrow_back_rounded,
-              color: AppColors.textPrimary,
+              color: c.textPrimary,
               size: 22,
             ),
             splashRadius: 22,
@@ -39,8 +45,12 @@ class DetailTopBar extends StatelessWidget {
             width: 30,
             height: 30,
             decoration: BoxDecoration(
-              color: AppColors.primary,
-              borderRadius: BorderRadius.circular(8),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [c.primaryLight, c.primaryDark],
+              ),
+              borderRadius: BorderRadius.circular(9),
             ),
             child: const Center(
               child: Icon(
@@ -51,41 +61,55 @@ class DetailTopBar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          const Expanded(
+          Expanded(
             child: Text(
               'Detail Barang',
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
-                color: AppColors.textPrimary,
+                color: c.textPrimary,
               ),
               overflow: TextOverflow.ellipsis,
             ),
           ),
+          if (onToggleTheme != null)
+            IconButton(
+              onPressed: onToggleTheme,
+              icon: Icon(
+                isDarkMode
+                    ? Icons.light_mode_rounded
+                    : Icons.dark_mode_rounded,
+                color: isDarkMode ? c.warning : c.textSecondary,
+                size: 20,
+              ),
+              splashRadius: 20,
+              tooltip: isDarkMode ? 'Mode Terang' : 'Mode Gelap',
+            ),
           IconButton(
             onPressed: onShareTap,
-            icon: const Icon(
+            icon: Icon(
               Icons.share_outlined,
-              color: AppColors.textSecondary,
-              size: 21,
+              color: c.textSecondary,
+              size: 20,
             ),
-            splashRadius: 22,
+            splashRadius: 20,
             tooltip: 'Bagikan',
           ),
-          const SizedBox(width: 4),
+          const SizedBox(width: 2),
           GestureDetector(
             onTap: onProfileTap,
             child: Container(
               width: 34,
               height: 34,
-              decoration: const BoxDecoration(
-                color: AppColors.avatarBg,
+              decoration: BoxDecoration(
+                color: c.avatarBg,
                 shape: BoxShape.circle,
+                border: Border.all(color: c.border),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.person,
-                color: Colors.white,
-                size: 22,
+                color: c.isDark ? c.textPrimary : Colors.white,
+                size: 20,
               ),
             ),
           ),

@@ -320,4 +320,130 @@ class MockRentalData {
       ],
     ),
   ];
+
+  static const List<RentalItem> extraCatalogItems = [
+    RentalItem(
+      id: 'dji-mini-2-se',
+      name: 'DJI Mini 2 SE 4K',
+      fullName: 'DJI Mini 2 SE 4K Quadcopter Fly More',
+      category: 'Elektronik',
+      imageAsset: 'assets/images/canon_eos_r50_kit.jpg',
+      galleryAssets: [
+        'assets/images/canon_eos_r50_kit.jpg',
+        'assets/images/canon_eos_r50_rear.jpg',
+      ],
+      rating: 4.9,
+      rentCount: 74,
+      pricePerDay: 95000,
+      priceLabel: 'Rp95rb',
+      depositAmount: 250000,
+      description:
+          'Drone ringkas 249g dengan kamera 2.7K/4K stabil 3-axis gimbal dan jarak transmisi hingga 10 km. Cocok untuk liputan wisata dan properti.',
+      durationOptions: [
+        RentalDurationOption(
+          label: '1 Hari',
+          unitLabel: 'hari',
+          price: 95000,
+        ),
+        RentalDurationOption(
+          label: '3 Hari',
+          unitLabel: '3 hari',
+          price: 260000,
+        ),
+        RentalDurationOption(
+          label: '1 Minggu',
+          unitLabel: 'minggu',
+          price: 550000,
+          badgeText: 'Hemat',
+        ),
+      ],
+      packageSummaryLabel: '4 Item Lengkap',
+      packageItems: [
+        PackageIncludeItem(
+          title: '1x Drone DJI Mini 2 SE',
+          subtitle: 'Gimbal protector & baling-baling cadangan',
+          icon: Icons.control_camera_rounded,
+        ),
+        PackageIncludeItem(
+          title: '2x Baterai Flight & Hub Charger',
+          subtitle: 'Total waktu terbang hingga 60 menit',
+          icon: Icons.battery_charging_full_rounded,
+        ),
+      ],
+      reviews: [
+        RentalReview(
+          reviewerName: 'Fajar Ramadhan',
+          initials: 'FR',
+          timeAgo: '5 hari lalu',
+          rating: 5.0,
+          comment:
+              'Drone stabil banget diterbangkan di pantai, baterai dikasih 2 buah dan semua terisi penuh.',
+        ),
+      ],
+    ),
+    RentalItem(
+      id: 'canon-eos-r50-body',
+      name: 'Canon EOS R50 Body Only',
+      fullName: 'Canon EOS R50 Mirrorless Camera Body',
+      category: 'Elektronik',
+      imageAsset: 'assets/images/canon_eos_r50_rear.jpg',
+      galleryAssets: [
+        'assets/images/canon_eos_r50_rear.jpg',
+        'assets/images/canon_eos_r50.jpg',
+      ],
+      rating: 4.8,
+      rentCount: 41,
+      pricePerDay: 60000,
+      priceLabel: 'Rp60rb',
+      depositAmount: 175000,
+      description:
+          'Body kamera mirrorless Canon EOS R50 dengan layar vari-angle sentuh, siap dipadukan dengan lensa RF atau RF-S milik Anda.',
+      durationOptions: [
+        RentalDurationOption(
+          label: '1 Hari',
+          unitLabel: 'hari',
+          price: 60000,
+        ),
+        RentalDurationOption(
+          label: '3 Hari',
+          unitLabel: '3 hari',
+          price: 165000,
+        ),
+        RentalDurationOption(
+          label: '1 Minggu',
+          unitLabel: 'minggu',
+          price: 360000,
+          badgeText: 'Hemat',
+        ),
+      ],
+      packageSummaryLabel: '3 Item Lengkap',
+      packageItems: [
+        PackageIncludeItem(
+          title: '1x Body Canon EOS R50',
+          subtitle: 'Sensor bersih & firmware terbaru',
+          icon: Icons.camera_outlined,
+        ),
+        PackageIncludeItem(
+          title: '2x Baterai & Charger',
+          subtitle: 'Siap pakai untuk pemotretan seharian',
+          icon: Icons.battery_charging_full_rounded,
+        ),
+      ],
+      reviews: [
+        RentalReview(
+          reviewerName: 'Sinta Dewi',
+          initials: 'SD',
+          timeAgo: '6 hari lalu',
+          rating: 5.0,
+          comment:
+              'Unit sangat mulus dan bersih, cocok buat tambahan kamera kedua saat event.',
+        ),
+      ],
+    ),
+  ];
+
+  static List<RentalItem> get allItems => [
+        ...popularItems,
+        ...extraCatalogItems,
+      ];
 }

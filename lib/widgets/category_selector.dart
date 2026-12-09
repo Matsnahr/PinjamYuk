@@ -18,23 +18,29 @@ class CategorySelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Kategori Pilihan',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: AppColors.textPrimary,
+            Expanded(
+              child: Text(
+                'Kategori Pilihan',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: c.textPrimary,
+                ),
+                overflow: TextOverflow.ellipsis,
               ),
             ),
+            const SizedBox(width: 8),
             GestureDetector(
               onTap: onSwipeHintTap,
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
@@ -42,13 +48,13 @@ class CategorySelector extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
+                      color: c.primary,
                     ),
                   ),
                   Icon(
                     Icons.chevron_right_rounded,
                     size: 16,
-                    color: AppColors.primary,
+                    color: c.primary,
                   ),
                 ],
               ),
@@ -57,7 +63,7 @@ class CategorySelector extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         SizedBox(
-          height: 40,
+          height: 42,
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -70,28 +76,35 @@ class CategorySelector extends StatelessWidget {
                       final isSelected = category.id == selectedCategoryId;
 
                       return Material(
-                        color:
-                            isSelected ? AppColors.primary : AppColors.surface,
-                        borderRadius: BorderRadius.circular(12),
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(14),
                         child: InkWell(
                           onTap: () => onSelected(category.id),
-                          borderRadius: BorderRadius.circular(12),
-                          child: Container(
-                            height: 40,
+                          borderRadius: BorderRadius.circular(14),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 180),
+                            height: 42,
                             padding:
                                 const EdgeInsets.symmetric(horizontal: 14),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
+                              gradient: isSelected
+                                  ? LinearGradient(
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                      colors: [c.primaryLight, c.primaryDark],
+                                    )
+                                  : null,
+                              color: isSelected ? null : c.surface,
+                              borderRadius: BorderRadius.circular(14),
                               border: isSelected
                                   ? null
-                                  : Border.all(color: AppColors.border),
+                                  : Border.all(color: c.border),
                               boxShadow: isSelected
                                   ? [
                                       BoxShadow(
-                                        color: AppColors.primary
-                                            .withValues(alpha: 0.25),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 3),
+                                        color: c.primary.withValues(alpha: 0.25),
+                                        blurRadius: 10,
+                                        offset: const Offset(0, 4),
                                       ),
                                     ]
                                   : null,
@@ -104,7 +117,7 @@ class CategorySelector extends StatelessWidget {
                                   size: 17,
                                   color: isSelected
                                       ? Colors.white
-                                      : AppColors.textSecondary,
+                                      : c.textSecondary,
                                 ),
                                 const SizedBox(width: 7),
                                 Text(
@@ -114,7 +127,7 @@ class CategorySelector extends StatelessWidget {
                                     fontWeight: FontWeight.w600,
                                     color: isSelected
                                         ? Colors.white
-                                        : AppColors.textPrimary,
+                                        : c.textPrimary,
                                   ),
                                 ),
                               ],

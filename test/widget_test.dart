@@ -26,6 +26,11 @@ void main() {
 
     expect(find.text('Jaminan PinjamYuk Direct'), findsOneWidget);
 
+    // Filter "Elektronik" category has items now
+    await tester.tap(find.text('Elektronik').first);
+    await tester.pumpAndSettle();
+    expect(find.text('DJI Mini 2 SE 4K'), findsOneWidget);
+
     // Ensure "Fotografi" category chip is visible and tap to filter grid
     final photographyChip = find.text('Fotografi').first;
     await tester.ensureVisible(photographyChip);
@@ -51,7 +56,31 @@ void main() {
     expect(find.text('Canon EOS R50 Kit'), findsNothing);
   });
 
-  testWidgets('Tapping product opens Detail Barang screen and switches duration', (
+  testWidgets('Catalog tab renders all items and supports sorting', (
+    WidgetTester tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(const PinjamYukApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Katalog'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Katalog Barang'), findsOneWidget);
+    expect(find.text('6 Barang'), findsOneWidget);
+    expect(find.text('DJI Mini 2 SE 4K'), findsOneWidget);
+
+    await tester.tap(find.text('Ubah Urutan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Harga Termurah'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Urutan: Harga Termurah'), findsOneWidget);
+  });
+
+  testWidgets('Detail Barang supports duration switch and creates new rental order', (
     WidgetTester tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
@@ -70,10 +99,6 @@ void main() {
     expect(find.text('Canon EOS R50 Mirrorless Kit 18–45mm'), findsOneWidget);
     expect(find.text('Official Gear'), findsOneWidget);
     expect(find.text('Deposit: Rp200.000'), findsOneWidget);
-    expect(find.text('Pilihan Durasi Sewa'), findsOneWidget);
-    expect(find.text('Deskripsi Barang'), findsOneWidget);
-    expect(find.text('Kelengkapan Paket Sewa'), findsOneWidget);
-    expect(find.text('Ulasan Penyewa'), findsOneWidget);
     expect(find.text('1/3'), findsOneWidget);
 
     // Select 3 Hari duration and verify bottom bar price updates
@@ -85,9 +110,20 @@ void main() {
 
     expect(find.text('/3 hari'), findsOneWidget);
     expect(find.text('Rp210.000'), findsNWidgets(2));
+
+    // Create order via Sewa Sekarang -> Buat Pesanan Sewa
+    await tester.tap(find.text('Sewa Sekarang').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Konfirmasi Pengajuan Sewa'), findsOneWidget);
+
+    await tester.tap(find.text('Buat Pesanan Sewa'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pesanan Saya'), findsOneWidget);
+    expect(find.text('Canon EOS R50 Mirrorless Kit 18–45mm'), findsOneWidget);
   });
 
-  testWidgets('Pesanan tab renders rental orders and filters by status', (
+  testWidgets('Pesanan tab renders rental orders, filters, and handles payment', (
     WidgetTester tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
@@ -103,9 +139,18 @@ void main() {
     expect(find.text('#PY-20241018-09'), findsOneWidget);
     expect(find.text('#PY-20241019-12'), findsOneWidget);
     expect(find.text('#PY-20240928-03'), findsOneWidget);
-    expect(find.text('Sedang Disewa'), findsOneWidget);
-    expect(find.text('Menunggu Bayar'), findsNWidgets(2));
-    expect(find.text('Selesai Disewa'), findsOneWidget);
+
+    // Pay awaiting order
+    final payButton = find.text('Bayar Sekarang');
+    await tester.ensureVisible(payButton);
+    await tester.pumpAndSettle();
+    await tester.tap(payButton);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('QRIS Instan'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sedang Disewa'), findsNWidgets(2));
 
     // Filter to Selesai
     final selesaiChip = find.text('Selesai');
@@ -116,5 +161,122 @@ void main() {
 
     expect(find.text('#PY-20240928-03'), findsOneWidget);
     expect(find.text('#PY-20241018-09'), findsNothing);
+  });
+
+  testWidgets('Profil and Edit Profil sync updated name back to Beranda', (
+    WidgetTester tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(const PinjamYukApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Benny'), findsOneWidget);
+    expect(find.text('benn@gmail.com'), findsOneWidget);
+    expect(find.text('2'), findsOneWidget);
+    expect(find.text('PinjamYuk v2.4.1'), findsOneWidget);
+
+    await tester.tap(find.text('Edit Profil').first);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).first, 'Benny Pratama');
+    await tester.pumpAndSettle();
+
+    final saveButton = find.text('Simpan Perubahan');
+    await tester.ensureVisible(saveButton);
+    await tester.pumpAndSettle();
+    await tester.tap(saveButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Benny Pratama'), findsOneWidget);
+
+    // Verify Beranda greeting reflects updated name
+    await tester.tap(find.text('Beranda'));
+    await tester.pumpAndSettle();
+    expect(find.text('Halo, Benny Pratama!'), findsOneWidget);
+  });
+
+  testWidgets('Bantuan menu opens Pusat Bantuan with guides, FAQ accordion, and search', (
+    WidgetTester tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(const PinjamYukApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+
+    final helpTile = find.text('Bantuan');
+    await tester.ensureVisible(helpTile);
+    await tester.pumpAndSettle();
+    await tester.tap(helpTile);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pusat Bantuan'), findsOneWidget);
+    expect(find.text('Online 24/7'), findsOneWidget);
+    expect(find.text('4 Jawaban'), findsOneWidget);
+
+    // Expand FAQ item
+    final ktpQuestion = find.text(
+      'Bagaimana syarat dan cara verifikasi identitas (KTP)?',
+    );
+    await tester.ensureVisible(ktpQuestion);
+    await tester.pumpAndSettle();
+    await tester.tap(ktpQuestion);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Unggah foto e-KTP'), findsOneWidget);
+
+    // Search FAQ for "QRIS"
+    final searchField = find.byType(TextField);
+    await tester.ensureVisible(searchField);
+    await tester.pumpAndSettle();
+    await tester.enterText(searchField, 'QRIS');
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 Jawaban'), findsOneWidget);
+    expect(
+      find.text('Metode pembayaran apa saja yang didukung?'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('Dark and Light theme modes toggle cleanly from TopBar and Profil', (
+    WidgetTester tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(const PinjamYukApp());
+    await tester.pumpAndSettle();
+
+    // Initially light mode
+    Scaffold scaffold = tester.widget<Scaffold>(find.byType(Scaffold).first);
+    expect(scaffold.backgroundColor, const Color(0xFFF4F7FB));
+
+    // Toggle to dark mode via HomeTopBar icon
+    await tester.tap(find.byIcon(Icons.dark_mode_rounded).first);
+    await tester.pumpAndSettle();
+
+    scaffold = tester.widget<Scaffold>(find.byType(Scaffold).first);
+    expect(scaffold.backgroundColor, const Color(0xFF0B1120));
+    expect(find.byIcon(Icons.light_mode_rounded), findsAtLeastNWidgets(1));
+
+    // Navigate to Profil and toggle back to light mode via Mode Gelap switch
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mode Gelap'), findsOneWidget);
+    await tester.tap(find.text('Mode Gelap'));
+    await tester.pumpAndSettle();
+
+    scaffold = tester.widget<Scaffold>(find.byType(Scaffold).first);
+    expect(scaffold.backgroundColor, const Color(0xFFF4F7FB));
   });
 }

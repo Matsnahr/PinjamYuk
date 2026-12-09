@@ -19,17 +19,19 @@ class OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.cardBorder),
+        color: c.surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: c.cardBorder),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 10,
+            color: c.cardShadow,
+            blurRadius: 12,
             offset: const Offset(0, 4),
           ),
         ],
@@ -75,6 +77,7 @@ class _OrderHeaderRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
     final IconData leadingIcon;
     final Color leadingColor;
     final String statusText;
@@ -85,25 +88,25 @@ class _OrderHeaderRow extends StatelessWidget {
     switch (order.status) {
       case OrderStatus.ongoing:
         leadingIcon = Icons.bookmark_border_rounded;
-        leadingColor = AppColors.primary;
+        leadingColor = c.primary;
         statusText = 'Sedang Disewa';
         statusIcon = Icons.timelapse_rounded;
-        badgeBg = AppColors.primarySoft;
-        badgeFg = AppColors.primary;
+        badgeBg = c.primarySoft;
+        badgeFg = c.primary;
       case OrderStatus.awaitingPayment:
         leadingIcon = Icons.receipt_long_outlined;
-        leadingColor = const Color(0xFFB45309);
+        leadingColor = c.warningText;
         statusText = 'Menunggu Bayar';
         statusIcon = Icons.timer_outlined;
-        badgeBg = const Color(0xFFFEF3C7);
-        badgeFg = const Color(0xFFB45309);
+        badgeBg = c.warningSoft;
+        badgeFg = c.warningText;
       case OrderStatus.completed:
         leadingIcon = Icons.check_circle_outline_rounded;
-        leadingColor = AppColors.textSecondary;
+        leadingColor = c.textSecondary;
         statusText = 'Selesai Disewa';
         statusIcon = Icons.check_circle_outline_rounded;
-        badgeBg = const Color(0xFFF1F5F9);
-        badgeFg = AppColors.primary;
+        badgeBg = c.surfaceVariant;
+        badgeFg = c.primary;
     }
 
     return Row(
@@ -113,10 +116,10 @@ class _OrderHeaderRow extends StatelessWidget {
         Expanded(
           child: Text(
             order.orderId,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: AppColors.textSecondary,
+              color: c.textSecondary,
             ),
             overflow: TextOverflow.ellipsis,
           ),
@@ -156,15 +159,17 @@ class _OrderProductRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           child: Container(
             width: 76,
             height: 76,
-            color: const Color(0xFFF1F5F9),
+            color: c.surfaceVariant,
             child: order.imageAsset != null
                 ? Image.asset(
                     order.imageAsset!,
@@ -172,13 +177,13 @@ class _OrderProductRow extends StatelessWidget {
                     errorBuilder: (_, _, _) => Icon(
                       order.fallbackIcon,
                       size: 32,
-                      color: AppColors.textSecondary,
+                      color: c.textSecondary,
                     ),
                   )
                 : Icon(
                     order.fallbackIcon,
                     size: 34,
-                    color: AppColors.textSecondary,
+                    color: c.textSecondary,
                   ),
           ),
         ),
@@ -189,10 +194,10 @@ class _OrderProductRow extends StatelessWidget {
             children: [
               Text(
                 order.itemName,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: c.textPrimary,
                   height: 1.25,
                 ),
                 maxLines: 2,
@@ -207,16 +212,16 @@ class _OrderProductRow extends StatelessWidget {
                         : Icons.calendar_today_outlined,
                     size: 13,
                     color: order.status == OrderStatus.completed
-                        ? AppColors.textSecondary
-                        : AppColors.primary,
+                        ? c.textSecondary
+                        : c.primary,
                   ),
                   const SizedBox(width: 5),
                   Expanded(
                     child: Text(
                       order.durationAndDateLabel,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
-                        color: AppColors.textSecondary,
+                        color: c.textSecondary,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -231,26 +236,26 @@ class _OrderProductRow extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: c.surfaceVariant,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: c.border),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.lock_outline_rounded,
                         size: 13,
-                        color: Color(0xFFB45309),
+                        color: c.warningText,
                       ),
                       const SizedBox(width: 4),
                       Flexible(
                         child: Text(
                           order.depositInfo!,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
+                            color: c.textPrimary,
                           ),
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -263,9 +268,9 @@ class _OrderProductRow extends StatelessWidget {
                 const SizedBox(height: 5),
                 Text(
                   order.includedNote!,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11.5,
-                    color: AppColors.textSecondary,
+                    color: c.textSecondary,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -275,19 +280,19 @@ class _OrderProductRow extends StatelessWidget {
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.check_circle_outline_rounded,
                       size: 14,
-                      color: AppColors.primary,
+                      color: c.primary,
                     ),
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(
                         order.refundNote!,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.primary,
+                          color: c.primary,
                         ),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -314,12 +319,15 @@ class _ReturnDeadlineBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFFF3F7FF),
-        borderRadius: BorderRadius.circular(12),
+        color: c.surfaceVariant,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: c.primarySoftBorder),
       ),
       child: Row(
         children: [
@@ -327,20 +335,20 @@ class _ReturnDeadlineBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Batas Pengembalian',
                   style: TextStyle(
                     fontSize: 11,
-                    color: AppColors.textSecondary,
+                    color: c.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   deadline,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: c.textPrimary,
                   ),
                 ),
               ],
@@ -350,24 +358,24 @@ class _ReturnDeadlineBanner extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
             decoration: BoxDecoration(
-              color: const Color(0xFFE3ECFF),
+              color: c.primarySoft,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   Icons.access_time_rounded,
                   size: 13,
-                  color: AppColors.primary,
+                  color: c.primary,
                 ),
                 const SizedBox(width: 4),
                 Text(
                   remaining,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
+                    color: c.primary,
                   ),
                 ),
               ],
@@ -390,29 +398,31 @@ class _PaymentCountdownBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFFDE68A)),
+        color: c.warningSoft,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: c.warning.withValues(alpha: 0.4)),
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.access_time_rounded,
             size: 15,
-            color: Color(0xFF92400E),
+            color: c.warningText,
           ),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
               countdownLabel,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF92400E),
+                color: c.warningText,
               ),
               overflow: TextOverflow.ellipsis,
             ),
@@ -420,14 +430,14 @@ class _PaymentCountdownBanner extends StatelessWidget {
           const SizedBox(width: 8),
           GestureDetector(
             onTap: onHelpTap,
-            child: const Text(
+            child: Text(
               'Bantuan Bayar',
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF92400E),
+                color: c.warningText,
                 decoration: TextDecoration.underline,
-                decorationColor: Color(0xFF92400E),
+                decorationColor: c.warningText,
               ),
             ),
           ),
@@ -450,9 +460,9 @@ class _OrderFooterRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final priceColor = order.status == OrderStatus.ongoing
-        ? AppColors.primary
-        : AppColors.textPrimary;
+    final c = context.appColors;
+    final priceColor =
+        order.status == OrderStatus.ongoing ? c.primary : c.textPrimary;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -464,9 +474,9 @@ class _OrderFooterRow extends StatelessWidget {
             children: [
               Text(
                 order.totalLabel,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10.5,
-                  color: AppColors.textSecondary,
+                  color: c.textSecondary,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -500,7 +510,7 @@ class _OrderFooterRow extends StatelessWidget {
                   _SoftActionChip(
                     icon: Icons.location_on_outlined,
                     label: 'Status',
-                    iconColor: AppColors.primary,
+                    iconColor: c.primary,
                     onTap: onSecondaryActionTap,
                   ),
                   const SizedBox(width: 8),
@@ -513,7 +523,7 @@ class _OrderFooterRow extends StatelessWidget {
                   TextButton(
                     onPressed: onSecondaryActionTap,
                     style: TextButton.styleFrom(
-                      foregroundColor: AppColors.textSecondary,
+                      foregroundColor: c.textSecondary,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
                         vertical: 8,
@@ -539,7 +549,7 @@ class _OrderFooterRow extends StatelessWidget {
                   _SoftActionChip(
                     icon: Icons.star_outline_rounded,
                     label: 'Ulas',
-                    iconColor: const Color(0xFFD97706),
+                    iconColor: c.warningText,
                     onTap: onSecondaryActionTap,
                   ),
                   const SizedBox(width: 8),
@@ -573,8 +583,10 @@ class _SoftActionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
+
     return Material(
-      color: AppColors.primarySoft,
+      color: c.primarySoft,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         onTap: onTap,
@@ -588,10 +600,10 @@ class _SoftActionChip extends StatelessWidget {
               const SizedBox(width: 5),
               Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
+                  color: c.primary,
                 ),
               ),
             ],
@@ -615,8 +627,10 @@ class _SolidActionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.appColors;
+
     return Material(
-      color: AppColors.primary,
+      color: c.primary,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         onTap: onTap,
