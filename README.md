@@ -15,3 +15,5 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+PinjamYuk merupakan aplikasi penyewaan barang berbasis mobile yang memudahkan pengguna menyewa berbagai macam barang seperti kamera, elektronik, dan perlengkapan camping. Pengguna dapat langsung membuka aplikasi tanpa perlu melakukan login atau registrasi, kemudian mencari barang, melihat detail dan harga sewa, memilih durasi penyewaan, mengajukan pesanan, melakukan pembayaran, serta memantau status penyewaan hingga pengembalian barang. Aplikasi ini juga menyediakan halaman admin untuk mengelola produk, pesanan, pembayaran, pengembalian, dan laporan transaksi.
