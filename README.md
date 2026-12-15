@@ -11,3 +11,11 @@ PinjamYuk merupakan aplikasi penyewaan barang berbasis mobile yang memudahkan pe
 6. Isi Data Penyewa -> Nama, nomor WhatsApp dan informasi yang diperlukan
 7. Ajukan Penyewaan
 8. Pembayaran
+
+## Tujuan Aplikasi
+1. Mempermudah pengguna menemukan barang yang ingin disewa.
+2. Menyediakan informasi harga dan durasi penyewaan.
+3. Mempermudah proses pengajuan penyewaan.
+4. Membantu pengguna memantau status penyewaan.
+5. Memudahkan admin mengelola barang dan transaksi.
+6. Membantu pengelolaan pengembalian barang penyewaan
