@@ -18,4 +18,4 @@ PinjamYuk merupakan aplikasi penyewaan barang berbasis mobile yang memudahkan pe
 3. Mempermudah proses pengajuan penyewaan.
 4. Membantu pengguna memantau status penyewaan.
 5. Memudahkan admin mengelola barang dan transaksi.
-6. Membantu pengelolaan pengembalian barang penyewaan
+6. Membantu pengelolaan pengembalian barang penyewaan.
