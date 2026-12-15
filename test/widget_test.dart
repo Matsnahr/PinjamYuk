@@ -100,7 +100,7 @@ void main() {
     expect(find.text('Detail Barang'), findsOneWidget);
     expect(find.text('Canon EOS R50 Mirrorless Kit 18–45mm'), findsOneWidget);
     expect(find.text('Official Gear'), findsOneWidget);
-    expect(find.text('Deposit: Rp200.000'), findsOneWidget);
+    expect(find.text('Deposit: Rp100.000'), findsOneWidget);
     expect(find.text('1/3'), findsOneWidget);
 
     // Select 3 Hari duration and verify bottom bar price updates
@@ -392,5 +392,68 @@ void main() {
     expect(secondResult.reviews.first.rating, 5.0);
     expect(secondResult.reviews.first.comment, 'Sangat memuaskan');
     expect(secondResult.rating, 4.9);
+  });
+
+  testWidgets('Calendar 10-day selection updates duration card, bottom bar, confirmation bill, and order', (
+    WidgetTester tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(const PinjamYukApp());
+    await tester.pumpAndSettle();
+
+    final cameraCard = find.text('Canon EOS R50 Kit');
+    await tester.ensureVisible(cameraCard);
+    await tester.pumpAndSettle();
+    await tester.tap(cameraCard);
+    await tester.pumpAndSettle();
+
+    // Open calendar picker and select a 10-day range on the calendar
+    final calendarBtn = find.text('Kalender');
+    await tester.ensureVisible(calendarBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(calendarBtn);
+    await tester.pumpAndSettle();
+
+    final now = DateTime.now();
+    final start = DateTime(now.year, now.month, now.day);
+    final end = start.add(const Duration(days: 9)); // 10 days inclusive
+
+    final startFinder = find.text('${start.day}').first;
+    await tester.ensureVisible(startFinder);
+    await tester.tap(startFinder);
+    await tester.pumpAndSettle();
+
+    final endFinder = end.month == start.month
+        ? find.text('${end.day}').first
+        : find.text('${end.day}').at(1);
+    await tester.ensureVisible(endFinder);
+    await tester.tap(endFinder);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Pilih'));
+    await tester.pumpAndSettle();
+
+    // Verify duration card, bottom bar, and bill reflect 10 Hari (1 Minggu 450rb + 3 Hari 210rb = Rp660.000)
+    expect(find.textContaining('Kalender: 10 Hari'), findsOneWidget);
+    expect(find.text('Biaya sewa: Rp660.000'), findsOneWidget);
+    expect(find.text('/10 hari'), findsOneWidget);
+    expect(find.text('Rp660.000'), findsOneWidget);
+
+    await tester.tap(find.text('Sewa Sekarang').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Biaya Sewa (10 Hari)'), findsOneWidget);
+    expect(find.text('Rp660.000'), findsNWidgets(2));
+    expect(find.text('Rp100.000'), findsOneWidget);
+    expect(find.text('Rp760.000'), findsOneWidget);
+
+    await tester.tap(find.text('Buat Pesanan Sewa'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pesanan Saya'), findsOneWidget);
+    expect(find.textContaining('10 Hari ('), findsOneWidget);
+    expect(find.text('Rp760.000'), findsOneWidget);
   });
 }

@@ -45,8 +45,69 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     ];
   }
 
-  RentalDurationOption get _activeDuration =>
-      _durations[_selectedDurationIndex];
+  RentalDurationOption get _activeDuration {
+    final range = _selectedDateRange;
+    if (range != null) {
+      final days = range.duration.inDays + 1;
+      final durations = _durations;
+      if (days == 1 && durations.isNotEmpty) {
+        return durations[0];
+      }
+      if (days == 3 && durations.length > 1) {
+        return durations[1];
+      }
+      if (days == 7 && durations.length > 2) {
+        return durations[2];
+      }
+      return RentalDurationOption(
+        label: '$days Hari',
+        unitLabel: '$days hari',
+        price: _calculateCustomDaysPrice(days),
+      );
+    }
+
+    final durations = _durations;
+    final safeIndex = _selectedDurationIndex.clamp(0, durations.length - 1);
+    return durations[safeIndex];
+  }
+
+  int _calculateCustomDaysPrice(int days) {
+    final item = _resolvedItem;
+    final durations = _durations;
+    var remaining = days;
+    var total = 0;
+
+    if (durations.length > 2 && remaining >= 7) {
+      final weeks = remaining ~/ 7;
+      total += weeks * durations[2].price;
+      remaining = remaining % 7;
+    }
+    if (durations.length > 1 && remaining >= 3) {
+      final threeDays = remaining ~/ 3;
+      total += threeDays * durations[1].price;
+      remaining = remaining % 3;
+    }
+    total += remaining * item.pricePerDay;
+    return total;
+  }
+
+  String _formatShortDate(DateTime date) {
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'Mei',
+      'Jun',
+      'Jul',
+      'Agu',
+      'Sep',
+      'Okt',
+      'Nov',
+      'Des',
+    ];
+    return '${date.day} ${months[date.month - 1]}';
+  }
 
   void _showSnackBar(String message) {
     ScaffoldMessenger.of(context)
@@ -64,17 +125,31 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
   Future<void> _openCalendarPicker() async {
     final now = DateTime.now();
+    final initialRange = _selectedDateRange;
     final picked = await showDateRangePicker(
       context: context,
-      firstDate: now,
+      firstDate: DateTime(now.year, now.month, now.day),
       lastDate: now.add(const Duration(days: 90)),
+      initialDateRange: initialRange,
       helpText: 'Pilih Tanggal Sewa',
       saveText: 'Pilih',
     );
     if (picked != null && mounted) {
-      setState(() => _selectedDateRange = picked);
       final days = picked.duration.inDays + 1;
-      _showSnackBar('Tanggal sewa dipilih: $days hari');
+      final durations = _durations;
+      final matchedIndex = switch (days) {
+        1 => 0,
+        3 when durations.length > 1 => 1,
+        7 when durations.length > 2 => 2,
+        _ => -1,
+      };
+      setState(() {
+        _selectedDateRange = picked;
+        _selectedDurationIndex = matchedIndex;
+      });
+      _showSnackBar(
+        'Durasi sewa $days hari (${_formatShortDate(picked.start)} - ${_formatShortDate(picked.end)})',
+      );
     }
   }
 
@@ -93,8 +168,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   }
 
   Future<void> _showRentConfirmation() async {
-    final item = widget.item;
+    final item = _resolvedItem;
     final duration = _activeDuration;
+    final dateRange = _selectedDateRange;
     final total = duration.price + item.depositAmount;
 
     final confirmed = await showModalBottomSheet<bool>(
@@ -139,6 +215,27 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   color: c.textPrimary,
                 ),
               ),
+              if (dateRange != null) ...[
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.calendar_today_outlined,
+                      size: 13.5,
+                      color: c.primary,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      '${_formatShortDate(dateRange.start)} - ${_formatShortDate(dateRange.end)} (${duration.label})',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: c.primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
               const SizedBox(height: 8),
               Row(
                 children: [
@@ -481,10 +578,26 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     _DurationSelectorCard(
                       durations: durations,
                       selectedIndex: _selectedDurationIndex,
+                      selectedDateRange: _selectedDateRange,
+                      activeDuration: activeDuration,
+                      dateRangeLabel: _selectedDateRange == null
+                          ? null
+                          : '${_formatShortDate(_selectedDateRange!.start)} - ${_formatShortDate(_selectedDateRange!.end)}',
                       onSelect: (index) {
-                        setState(() => _selectedDurationIndex = index);
+                        setState(() {
+                          _selectedDurationIndex = index;
+                          _selectedDateRange = null;
+                        });
                       },
                       onCalendarTap: _openCalendarPicker,
+                      onClearCalendar: () {
+                        setState(() {
+                          _selectedDateRange = null;
+                          if (_selectedDurationIndex < 0) {
+                            _selectedDurationIndex = 0;
+                          }
+                        });
+                      },
                     ),
                     const SizedBox(height: 14),
                     _DescriptionAndPackageCard(item: item),
@@ -632,18 +745,29 @@ class _DurationSelectorCard extends StatelessWidget {
   const _DurationSelectorCard({
     required this.durations,
     required this.selectedIndex,
+    required this.activeDuration,
     required this.onSelect,
     required this.onCalendarTap,
+    this.selectedDateRange,
+    this.dateRangeLabel,
+    this.onClearCalendar,
   });
 
   final List<RentalDurationOption> durations;
   final int selectedIndex;
+  final RentalDurationOption activeDuration;
   final ValueChanged<int> onSelect;
   final VoidCallback onCalendarTap;
+  final DateTimeRange? selectedDateRange;
+  final String? dateRangeLabel;
+  final VoidCallback? onClearCalendar;
 
   @override
   Widget build(BuildContext context) {
     final c = context.appColors;
+    final hasCalendarSelection = selectedDateRange != null;
+    final isCustomCalendarDuration =
+        hasCalendarSelection && selectedIndex < 0;
 
     return Container(
       width: double.infinity,
@@ -668,26 +792,37 @@ class _DurationSelectorCard extends StatelessWidget {
                   ),
                 ),
               ),
-              GestureDetector(
-                onTap: onCalendarTap,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.calendar_today_outlined,
-                      size: 14,
-                      color: c.primary,
+              Material(
+                color: hasCalendarSelection ? c.primarySoft : Colors.transparent,
+                borderRadius: BorderRadius.circular(10),
+                child: InkWell(
+                  onTap: onCalendarTap,
+                  borderRadius: BorderRadius.circular(10),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 5,
                     ),
-                    const SizedBox(width: 5),
-                    Text(
-                      'Kalender',
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
-                        color: c.primary,
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.calendar_today_outlined,
+                          size: 14,
+                          color: c.primary,
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          hasCalendarSelection ? 'Ubah Tanggal' : 'Kalender',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: c.primary,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             ],
@@ -710,6 +845,82 @@ class _DurationSelectorCard extends StatelessWidget {
               ],
             ),
           ),
+          if (hasCalendarSelection) ...[
+            const SizedBox(height: 12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                gradient: isCustomCalendarDuration
+                    ? LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [c.primaryLight, c.primaryDark],
+                      )
+                    : null,
+                color: isCustomCalendarDuration ? null : c.primarySoft,
+                borderRadius: BorderRadius.circular(14),
+                border: isCustomCalendarDuration
+                    ? null
+                    : Border.all(color: c.primarySoftBorder),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.event_available_rounded,
+                    size: 18,
+                    color: isCustomCalendarDuration ? Colors.white : c.primary,
+                  ),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Kalender: ${activeDuration.label}${dateRangeLabel != null ? ' ($dateRangeLabel)' : ''}',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: isCustomCalendarDuration
+                                ? Colors.white
+                                : c.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Biaya sewa: ${RentalItem.formatRupiah(activeDuration.price)}',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: isCustomCalendarDuration
+                                ? Colors.white.withValues(alpha: 0.9)
+                                : c.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (onClearCalendar != null)
+                    IconButton(
+                      onPressed: onClearCalendar,
+                      tooltip: 'Hapus tanggal kalender',
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(
+                        minWidth: 28,
+                        minHeight: 28,
+                      ),
+                      icon: Icon(
+                        Icons.close_rounded,
+                        size: 17,
+                        color: isCustomCalendarDuration
+                            ? Colors.white
+                            : c.textSecondary,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );

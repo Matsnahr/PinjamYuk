@@ -131,7 +131,8 @@ class AppController extends ChangeNotifier {
     final orderId = '#PY-${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}-$orderNumber';
 
     final start = dateRange?.start ?? now;
-    final end = dateRange?.end ?? start.add(const Duration(days: 1));
+    final end = dateRange?.end ??
+        start.add(Duration(days: _presetDaysOffset(duration.label)));
     final dateLabel =
         '${duration.label} (${_shortDate(start)} - ${_shortDate(end)})';
 
@@ -257,6 +258,13 @@ class AppController extends ChangeNotifier {
     }
     return (parts.first.substring(0, 1) + parts.last.substring(0, 1))
         .toUpperCase();
+  }
+
+  int _presetDaysOffset(String label) {
+    final lower = label.toLowerCase();
+    if (lower.contains('minggu')) return 6;
+    if (lower.contains('3 hari')) return 2;
+    return 0;
   }
 
   String _shortDate(DateTime dt) {

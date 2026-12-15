@@ -54,7 +54,7 @@ class RentalItem {
     required this.rentCount,
     required this.pricePerDay,
     required this.priceLabel,
-    this.depositAmount = 150000,
+    this.depositAmount = 75000,
     this.isAvailable = true,
     this.isOfficialGear = true,
     this.description = '',
