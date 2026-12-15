@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:pinjam_yuk/data/mock_rental_data.dart';
 import 'package:pinjam_yuk/models/rental_item.dart';
 import 'package:pinjam_yuk/models/rental_order.dart';
 import 'package:pinjam_yuk/screens/help_center_screen.dart';
@@ -314,69 +313,63 @@ class _OrdersScreenState extends State<OrdersScreen> {
   }
 
   Future<void> _showReviewDialog(RentalOrder order) async {
-    final commentController = TextEditingController();
-    final submitted = await showDialog<bool>(
+    final result = await showDialog<({int rating, String comment})>(
       context: context,
-      builder: (context) {
-        final c = context.appColors;
-        return AlertDialog(
-          backgroundColor: c.surface,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          title: Text(
-            'Ulas ${order.itemName}',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: c.textPrimary,
-            ),
-          ),
-          content: TextField(
-            controller: commentController,
-            maxLines: 3,
-            decoration: const InputDecoration(
-              hintText: 'Bagikan pengalaman sewa kamu...',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Batal'),
-            ),
-            FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: c.primary),
-              onPressed: () => Navigator.of(context).pop(true),
-              child: const Text(
-                'Kirim Ulasan',
-                style: TextStyle(color: Colors.white),
-              ),
-            ),
-          ],
-        );
-      },
+      builder: (_) => _ReviewOrderDialog(
+        itemName: order.itemName,
+        initialRating: order.userRating ?? 5,
+        initialComment: order.userReviewComment,
+      ),
     );
-    commentController.dispose();
 
-    if (submitted == true && mounted) {
-      _showSnackBar('Terima kasih atas ulasanmu untuk ${order.itemName}!');
-    }
+    if (result == null || !mounted) return;
+
+    final updatedItem = widget.controller.submitOrderReview(
+      order: order,
+      rating: result.rating,
+      comment: result.comment,
+    );
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            'Ulasan ${result.rating} bintang untuk ${order.itemName} berhasil dikirim!',
+          ),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          action: updatedItem != null
+              ? SnackBarAction(
+                  label: 'Lihat Produk',
+                  onPressed: () {
+                    if (!mounted) return;
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ProductDetailScreen(
+                          item: updatedItem,
+                          controller: widget.controller,
+                          onNavigateTab: widget.onNavigateTab,
+                        ),
+                      ),
+                    );
+                  },
+                )
+              : null,
+        ),
+      );
   }
 
   void _rentAgain(RentalOrder order) {
-    final matched = MockRentalData.allItems.where((item) {
-      final lowerOrder = order.itemName.toLowerCase();
-      return lowerOrder.contains(item.name.toLowerCase()) ||
-          item.displayTitle.toLowerCase() == lowerOrder ||
-          (lowerOrder.contains('tenda') && item.category == 'Outdoor');
-    }).toList();
+    final matched = widget.controller.findItemForOrder(order);
 
-    if (matched.isNotEmpty) {
+    if (matched != null) {
       Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => ProductDetailScreen(
-            item: matched.first,
+            item: matched,
             controller: widget.controller,
             onNavigateTab: widget.onNavigateTab,
           ),
@@ -628,6 +621,181 @@ class _CircleHeaderButton extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ReviewOrderDialog extends StatefulWidget {
+  const _ReviewOrderDialog({
+    required this.itemName,
+    required this.initialRating,
+    this.initialComment,
+  });
+
+  final String itemName;
+  final int initialRating;
+  final String? initialComment;
+
+  @override
+  State<_ReviewOrderDialog> createState() => _ReviewOrderDialogState();
+}
+
+class _ReviewOrderDialogState extends State<_ReviewOrderDialog> {
+  late final TextEditingController _commentController;
+  late int _rating;
+  String? _errorText;
+
+  @override
+  void initState() {
+    super.initState();
+    _rating = widget.initialRating.clamp(1, 5);
+    _commentController = TextEditingController(
+      text: widget.initialComment ?? '',
+    );
+  }
+
+  @override
+  void dispose() {
+    _commentController.dispose();
+    super.dispose();
+  }
+
+  String get _ratingLabel {
+    switch (_rating) {
+      case 1:
+        return 'Kurang memuaskan';
+      case 2:
+        return 'Cukup baik';
+      case 3:
+        return 'Bagus';
+      case 4:
+        return 'Puas';
+      default:
+        return 'Sangat puas!';
+    }
+  }
+
+  void _submit() {
+    final trimmed = _commentController.text.trim();
+    if (trimmed.isEmpty) {
+      setState(() => _errorText = 'Tulis ulasan terlebih dahulu');
+      return;
+    }
+    Navigator.of(context).pop((rating: _rating, comment: trimmed));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+
+    return AlertDialog(
+      backgroundColor: c.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      title: Text(
+        'Ulas ${widget.itemName}',
+        style: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+          color: c.textPrimary,
+        ),
+      ),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Beri Penilaian Bintang',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: c.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(5, (index) {
+                final star = index + 1;
+                final isSelected = star <= _rating;
+                return IconButton(
+                  onPressed: () => setState(() => _rating = star),
+                  tooltip: '$star bintang',
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  constraints: const BoxConstraints(
+                    minWidth: 38,
+                    minHeight: 38,
+                  ),
+                  icon: Icon(
+                    isSelected
+                        ? Icons.star_rounded
+                        : Icons.star_outline_rounded,
+                    size: 32,
+                    color: isSelected ? c.warning : c.textMuted,
+                  ),
+                );
+              }),
+            ),
+            Center(
+              child: Text(
+                '$_rating / 5 • $_ratingLabel',
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: c.warningText,
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _commentController,
+              maxLines: 3,
+              textInputAction: TextInputAction.done,
+              style: TextStyle(color: c.textPrimary, fontSize: 13.5),
+              onChanged: (_) {
+                if (_errorText != null) {
+                  setState(() => _errorText = null);
+                }
+              },
+              decoration: InputDecoration(
+                hintText: 'Bagikan pengalaman sewa kamu...',
+                hintStyle: TextStyle(color: c.textMuted, fontSize: 13),
+                errorText: _errorText,
+                filled: true,
+                fillColor: c.surfaceVariant,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: c.border),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: c.border),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: c.primary, width: 1.5),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Batal'),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: c.primary),
+          onPressed: _submit,
+          child: const Text(
+            'Kirim Ulasan',
+            style: TextStyle(color: Colors.white),
+          ),
+        ),
+      ],
     );
   }
 }

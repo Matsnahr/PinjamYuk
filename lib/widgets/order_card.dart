@@ -547,8 +547,12 @@ class _OrderFooterRow extends StatelessWidget {
                   ),
                 ] else ...[
                   _SoftActionChip(
-                    icon: Icons.star_outline_rounded,
-                    label: 'Ulas',
+                    icon: order.userRating != null
+                        ? Icons.star_rounded
+                        : Icons.star_outline_rounded,
+                    label: order.userRating != null
+                        ? 'Diulas (${order.userRating}★)'
+                        : 'Ulas',
                     iconColor: c.warningText,
                     onTap: onSecondaryActionTap,
                   ),

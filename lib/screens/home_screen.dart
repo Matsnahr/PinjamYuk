@@ -44,8 +44,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final useAllItems = _selectedCategoryId != 'all' ||
         _searchQuery.trim().isNotEmpty ||
         _isWishlistSelected;
-    final source =
-        useAllItems ? MockRentalData.allItems : MockRentalData.popularItems;
+    final source = useAllItems
+        ? widget.controller.allItems
+        : widget.controller.popularItems;
 
     final items = source.where((item) {
       final matchesCategory =

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:pinjam_yuk/data/mock_rental_data.dart';
 import 'package:pinjam_yuk/models/rental_item.dart';
 import 'package:pinjam_yuk/state/app_controller.dart';
 import 'package:pinjam_yuk/theme/app_colors.dart';
@@ -151,7 +150,7 @@ Future<void> showFavoritesSheet(
       return AnimatedBuilder(
         animation: controller,
         builder: (context, _) {
-          final favoriteItems = MockRentalData.allItems
+          final favoriteItems = controller.allItems
               .where((item) => controller.isFavorite(item.id))
               .toList();
 
@@ -215,6 +214,16 @@ Future<void> showFavoritesSheet(
                               width: 48,
                               height: 48,
                               fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) => Container(
+                                width: 48,
+                                height: 48,
+                                color: c.surfaceVariant,
+                                child: Icon(
+                                  Icons.inventory_2_outlined,
+                                  size: 22,
+                                  color: c.textMuted,
+                                ),
+                              ),
                             ),
                           ),
                           title: Text(

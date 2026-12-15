@@ -88,6 +88,33 @@ class RentalItem {
   List<String> get effectiveGallery =>
       galleryAssets.isNotEmpty ? galleryAssets : [imageAsset];
 
+  RentalItem copyWith({
+    double? rating,
+    int? rentCount,
+    List<RentalReview>? reviews,
+  }) {
+    return RentalItem(
+      id: id,
+      name: name,
+      fullName: fullName,
+      category: category,
+      imageAsset: imageAsset,
+      galleryAssets: galleryAssets,
+      rating: rating ?? this.rating,
+      rentCount: rentCount ?? this.rentCount,
+      pricePerDay: pricePerDay,
+      priceLabel: priceLabel,
+      depositAmount: depositAmount,
+      isAvailable: isAvailable,
+      isOfficialGear: isOfficialGear,
+      description: description,
+      durationOptions: durationOptions,
+      packageSummaryLabel: packageSummaryLabel,
+      packageItems: packageItems,
+      reviews: reviews ?? this.reviews,
+    );
+  }
+
   static String formatRupiah(int amount) {
     final digits = amount.toString();
     final buffer = StringBuffer();

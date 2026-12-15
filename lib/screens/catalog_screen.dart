@@ -37,7 +37,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
   }
 
   List<RentalItem> get _filteredItems {
-    final list = MockRentalData.allItems.where((item) {
+    final list = widget.controller.allItems.where((item) {
       final matchesCategory =
           _selectedCategoryId == 'all' || item.category == _selectedCategoryId;
       final q = _searchQuery.trim().toLowerCase();

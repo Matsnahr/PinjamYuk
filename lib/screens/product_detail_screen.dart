@@ -26,6 +26,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   bool _localFavorite = false;
   DateTimeRange? _selectedDateRange;
 
+  RentalItem get _resolvedItem =>
+      widget.controller?.resolveItem(widget.item) ?? widget.item;
+
   bool get _isFavorite =>
       widget.controller?.isFavorite(widget.item.id) ?? _localFavorite;
 
@@ -265,60 +268,84 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   }
 
   void _showAllReviewsSheet() {
+    final item = _resolvedItem;
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: context.appColors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) {
         final c = context.appColors;
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: c.border,
-                    borderRadius: BorderRadius.circular(2),
+        return SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: c.border,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Ulasan ${widget.item.name}',
-                style: TextStyle(
-                  fontSize: 16.5,
-                  fontWeight: FontWeight.w800,
-                  color: c.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 12),
-              for (final review in widget.item.reviews) ...[
-                Text(
-                  '${review.reviewerName} • ${review.timeAgo}',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: c.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '"${review.comment}"',
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    color: c.textSecondary,
-                  ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Ulasan ${item.name}',
+                        style: TextStyle(
+                          fontSize: 16.5,
+                          fontWeight: FontWeight.w800,
+                          color: c.textPrimary,
+                        ),
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: c.primarySoft,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        '${item.rating.toStringAsFixed(1)} / 5',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          color: c.primary,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 12),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: MediaQuery.of(context).size.height * 0.55,
+                  ),
+                  child: ListView.separated(
+                    shrinkWrap: true,
+                    itemCount: item.reviews.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 10),
+                    itemBuilder: (context, index) {
+                      final review = item.reviews[index];
+                      return _ReviewItemTile(review: review);
+                    },
+                  ),
+                ),
               ],
-            ],
+            ),
           ),
         );
       },
@@ -327,8 +354,19 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final controller = widget.controller;
+    if (controller == null) {
+      return _buildScaffold(context);
+    }
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, _) => _buildScaffold(context),
+    );
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     final c = context.appColors;
-    final item = widget.item;
+    final item = _resolvedItem;
     final durations = _durations;
     final activeDuration = _activeDuration;
 
@@ -414,7 +452,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            '(${item.rentCount} ulasan)',
+                            '(${item.reviews.length} ulasan • ${item.rentCount} sewa)',
                             style: TextStyle(
                               fontSize: 12.5,
                               color: c.textSecondary,
@@ -1004,78 +1042,105 @@ class _ReviewsCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: c.surfaceVariant,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: c.primary,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Center(
-                        child: Text(
-                          review.initials,
-                          style: const TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        review.reviewerName,
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
-                          color: c.textPrimary,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    Text(
-                      review.timeAgo,
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: c.textMuted,
-                      ),
-                    ),
-                  ],
+          _ReviewItemTile(review: review),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReviewItemTile extends StatelessWidget {
+  const _ReviewItemTile({required this.review});
+
+  final RentalReview review;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    final starCount = review.rating.round().clamp(1, 5);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: c.surfaceVariant,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: c.primary,
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(height: 8),
-                Row(
-                  children: List.generate(
-                    5,
-                    (_) => Icon(
-                      Icons.star_rounded,
-                      size: 15,
-                      color: c.warning,
+                child: Center(
+                  child: Text(
+                    review.initials,
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
                     ),
                   ),
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  '"${review.comment}"',
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  review.reviewerName,
                   style: TextStyle(
-                    fontSize: 12.5,
-                    height: 1.45,
-                    color: c.textSecondary,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: c.textPrimary,
                   ),
+                  overflow: TextOverflow.ellipsis,
                 ),
-              ],
+              ),
+              Text(
+                review.timeAgo,
+                style: TextStyle(
+                  fontSize: 11,
+                  color: c.textMuted,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              ...List.generate(
+                5,
+                (index) => Icon(
+                  index < starCount
+                      ? Icons.star_rounded
+                      : Icons.star_outline_rounded,
+                  size: 15,
+                  color: index < starCount ? c.warning : c.textMuted,
+                ),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                review.rating.toStringAsFixed(1),
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  color: c.textSecondary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '"${review.comment}"',
+            style: TextStyle(
+              fontSize: 12.5,
+              height: 1.45,
+              color: c.textSecondary,
             ),
           ),
         ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pinjam_yuk/main.dart';
+import 'package:pinjam_yuk/state/app_controller.dart';
 
 void main() {
   testWidgets('PinjamYuk home screen renders key sections and filters items', (
@@ -69,8 +70,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Katalog Barang'), findsOneWidget);
-    expect(find.text('6 Barang'), findsOneWidget);
+    expect(find.text('16 Barang'), findsOneWidget);
     expect(find.text('DJI Mini 2 SE 4K'), findsOneWidget);
+    expect(find.text('Vespa Primavera 150'), findsOneWidget);
 
     await tester.tap(find.text('Ubah Urutan'));
     await tester.pumpAndSettle();
@@ -278,5 +280,117 @@ void main() {
 
     scaffold = tester.widget<Scaffold>(find.byType(Scaffold).first);
     expect(scaffold.backgroundColor, const Color(0xFFF4F7FB));
+  });
+
+  testWidgets('Order review dialog supports star rating, avoids controller error, and adds review to product', (
+    WidgetTester tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(const PinjamYukApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Pesanan'));
+    await tester.pumpAndSettle();
+
+    final ulasButton = find.text('Ulas');
+    await tester.ensureVisible(ulasButton);
+    await tester.pumpAndSettle();
+    await tester.tap(ulasButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ulas Tenda Dome Eiger 4P + Lampu'), findsOneWidget);
+    expect(find.text('5 / 5 • Sangat puas!'), findsOneWidget);
+
+    // Canceling should dispose safely without TextEditingController errors
+    await tester.tap(find.text('Batal'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    // Re-open review dialog and validate empty submission
+    await tester.tap(find.text('Ulas'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kirim Ulasan'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tulis ulasan terlebih dahulu'), findsOneWidget);
+
+    // Select 4 stars and write review
+    await tester.tap(find.byTooltip('4 bintang'));
+    await tester.pumpAndSettle();
+    expect(find.text('4 / 5 • Puas'), findsOneWidget);
+
+    await tester.enterText(
+      find.byType(TextField),
+      'Tenda nyaman dan bersih saat dipakai camping',
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Kirim Ulasan'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(
+      find.text(
+        'Ulasan 4 bintang untuk Tenda Dome Eiger 4P + Lampu berhasil dikirim!',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Diulas (4★)'), findsOneWidget);
+
+    // Open the product directly from the SnackBar "Lihat Produk" action
+    await tester.tap(find.text('Lihat Produk'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tenda Camping Quechua Arpenaz 4.1'), findsOneWidget);
+    expect(find.text('4,4'), findsOneWidget);
+    expect(find.text('(2 ulasan • 85 sewa)'), findsOneWidget);
+    expect(find.text('4.4 / 5'), findsOneWidget);
+    expect(
+      find.text('"Tenda nyaman dan bersih saat dipakai camping"'),
+      findsOneWidget,
+    );
+    expect(find.text('4.0'), findsOneWidget);
+
+    // Open "Lihat Semua" reviews sheet and verify both reviews and stars appear
+    final seeAll = find.text('Lihat Semua');
+    await tester.ensureVisible(seeAll);
+    await tester.pumpAndSettle();
+    await tester.tap(seeAll);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ulasan Tenda Arpenaz 4.1'), findsOneWidget);
+    expect(find.text('Dimas Pratama'), findsOneWidget);
+    expect(find.text('Benny'), findsNWidgets(2));
+    expect(find.text('5.0'), findsOneWidget);
+  });
+
+  test('AppController.submitOrderReview updates product rating and avoids duplicates on re-review', () {
+    final controller = AppController();
+    final completedOrder = controller.orders.last;
+
+    final firstResult = controller.submitOrderReview(
+      order: completedOrder,
+      rating: 4,
+      comment: 'Bagus sekali',
+    );
+    expect(firstResult, isNotNull);
+    expect(firstResult!.reviews.length, 2);
+    expect(firstResult.reviews.first.rating, 4.0);
+    expect(firstResult.reviews.first.comment, 'Bagus sekali');
+    expect(firstResult.rating, 4.4);
+
+    // Re-reviewing the same order updates the review instead of duplicating
+    final updatedOrder = controller.orders.last;
+    final secondResult = controller.submitOrderReview(
+      order: updatedOrder,
+      rating: 5,
+      comment: 'Sangat memuaskan',
+    );
+    expect(secondResult, isNotNull);
+    expect(secondResult!.reviews.length, 2);
+    expect(secondResult.reviews.first.rating, 5.0);
+    expect(secondResult.reviews.first.comment, 'Sangat memuaskan');
+    expect(secondResult.rating, 4.9);
   });
 }

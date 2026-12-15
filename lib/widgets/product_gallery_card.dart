@@ -45,6 +45,12 @@ class _ProductGalleryCardState extends State<ProductGalleryCard> {
         return Icons.celebration_outlined;
       case 'Audio':
         return Icons.mic_none_rounded;
+      case 'Kendaraan':
+        return Icons.two_wheeler_rounded;
+      case 'Sepatu':
+        return Icons.hiking_rounded;
+      case 'Olahraga':
+        return Icons.sports_tennis_rounded;
       default:
         return Icons.devices_rounded;
     }
@@ -226,6 +232,14 @@ class _ProductGalleryCardState extends State<ProductGalleryCard> {
                               child: Image.asset(
                                 images[index],
                                 fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) => Container(
+                                  color: c.surfaceVariant,
+                                  child: Icon(
+                                    _categoryIcon(widget.category),
+                                    size: 16,
+                                    color: c.textMuted,
+                                  ),
+                                ),
                               ),
                             ),
                           ),

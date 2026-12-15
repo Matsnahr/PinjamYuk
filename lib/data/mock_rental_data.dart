@@ -36,6 +36,21 @@ class MockRentalData {
       label: 'Audio',
       icon: Icons.mic_none_rounded,
     ),
+    RentalCategory(
+      id: 'Kendaraan',
+      label: 'Kendaraan',
+      icon: Icons.two_wheeler_rounded,
+    ),
+    RentalCategory(
+      id: 'Sepatu',
+      label: 'Sepatu',
+      icon: Icons.hiking_rounded,
+    ),
+    RentalCategory(
+      id: 'Olahraga',
+      label: 'Olahraga',
+      icon: Icons.sports_tennis_rounded,
+    ),
   ];
 
   static const List<RentalItem> popularItems = [
@@ -437,6 +452,631 @@ class MockRentalData {
           rating: 5.0,
           comment:
               'Unit sangat mulus dan bersih, cocok buat tambahan kamera kedua saat event.',
+        ),
+      ],
+    ),
+    RentalItem(
+      id: 'vespa-primavera-150',
+      name: 'Vespa Primavera 150',
+      fullName: 'Vespa Primavera 150 i-get ABS (Milik Pribadi)',
+      category: 'Kendaraan',
+      imageAsset: 'assets/images/vespa_primavera.jpg',
+      galleryAssets: [
+        'assets/images/vespa_primavera.jpg',
+      ],
+      rating: 4.9,
+      rentCount: 32,
+      pricePerDay: 150000,
+      priceLabel: 'Rp150rb',
+      depositAmount: 500000,
+      isOfficialGear: false,
+      description:
+          'Motor matic Vespa Primavera 150 terawat milik pribadi. Mesin halus, bensin irit, cocok untuk keliling kota, sesi foto prewedding, atau acara akhir pekan.',
+      durationOptions: [
+        RentalDurationOption(
+          label: '1 Hari',
+          unitLabel: 'hari',
+          price: 150000,
+        ),
+        RentalDurationOption(
+          label: '3 Hari',
+          unitLabel: '3 hari',
+          price: 420000,
+        ),
+        RentalDurationOption(
+          label: '1 Minggu',
+          unitLabel: 'minggu',
+          price: 900000,
+          badgeText: 'Hemat',
+        ),
+      ],
+      packageSummaryLabel: '3 Item Lengkap',
+      packageItems: [
+        PackageIncludeItem(
+          title: '1x Unit Vespa Primavera 150 + STNK',
+          subtitle: 'Pajak hidup & servis rutin resmi',
+          icon: Icons.two_wheeler_rounded,
+        ),
+        PackageIncludeItem(
+          title: '2x Helm Half-Face SNI',
+          subtitle: 'Visor bening & busa bersih wangi',
+          icon: Icons.sports_motorsports_outlined,
+        ),
+        PackageIncludeItem(
+          title: '1x Jas Hujan & Kunci Ganda',
+          subtitle: 'Tersimpan rapi di bagasi jok',
+          icon: Icons.lock_outline_rounded,
+        ),
+      ],
+      reviews: [
+        RentalReview(
+          reviewerName: 'Bagas Saputra',
+          initials: 'BS',
+          timeAgo: '3 hari lalu',
+          rating: 5.0,
+          comment:
+              'Vespanya bersih dan tarikan enteng banget. Pemiliknya juga fleksibel soal jam serah terima.',
+        ),
+      ],
+    ),
+    RentalItem(
+      id: 'brompton-c-line',
+      name: 'Brompton C Line',
+      fullName: 'Sepeda Lipat Brompton C Line Explore 6-Speed',
+      category: 'Kendaraan',
+      imageAsset: 'assets/images/brompton_c_line.jpg',
+      galleryAssets: [
+        'assets/images/brompton_c_line.jpg',
+      ],
+      rating: 4.9,
+      rentCount: 24,
+      pricePerDay: 120000,
+      priceLabel: 'Rp120rb',
+      depositAmount: 400000,
+      isOfficialGear: false,
+      description:
+          'Sepeda lipat Brompton 6-speed milik pribadi yang ringkas masuk bagasi mobil maupun MRT. Cocok untuk car free day dan gowes santai di dalam kota.',
+      durationOptions: [
+        RentalDurationOption(
+          label: '1 Hari',
+          unitLabel: 'hari',
+          price: 120000,
+        ),
+        RentalDurationOption(
+          label: '3 Hari',
+          unitLabel: '3 hari',
+          price: 330000,
+        ),
+        RentalDurationOption(
+          label: '1 Minggu',
+          unitLabel: 'minggu',
+          price: 700000,
+          badgeText: 'Hemat',
+        ),
+      ],
+      packageSummaryLabel: '3 Item Lengkap',
+      packageItems: [
+        PackageIncludeItem(
+          title: '1x Sepeda Lipat Brompton C Line',
+          subtitle: 'Rem pakem & perpindahan gigi mulus',
+          icon: Icons.pedal_bike_rounded,
+        ),
+        PackageIncludeItem(
+          title: '1x Helm Sepeda & Lampu LED',
+          subtitle: 'Aman dipakai pagi maupun malam',
+          icon: Icons.light_mode_outlined,
+        ),
+        PackageIncludeItem(
+          title: '1x Pompa Mini & Kunci Lipat',
+          subtitle: 'Praktis dibawa di tas depan',
+          icon: Icons.build_outlined,
+        ),
+      ],
+      reviews: [
+        RentalReview(
+          reviewerName: 'kevin Haryanto',
+          initials: 'KH',
+          timeAgo: '5 hari lalu',
+          rating: 5.0,
+          comment:
+              'Lipatannya praktis banget buat naik MRT ke Sudirman. Kondisi sepeda mulus seperti baru.',
+        ),
+      ],
+    ),
+    RentalItem(
+      id: 'nike-alphafly-3',
+      name: 'Nike Alphafly 3',
+      fullName: 'Sepatu Lari Nike Alphafly 3 (Size 42)',
+      category: 'Sepatu',
+      imageAsset: 'assets/images/nike_alphafly_3.jpg',
+      galleryAssets: [
+        'assets/images/nike_alphafly_3.jpg',
+      ],
+      rating: 4.8,
+      rentCount: 19,
+      pricePerDay: 85000,
+      priceLabel: 'Rp85rb',
+      depositAmount: 250000,
+      isOfficialGear: false,
+      description:
+          'Sepatu race-day berpelat karbon Nike Alphafly 3 ukuran EU 42 (26.5 cm). Cocok buat kamu yang ingin coba performa sepatu marathon sebelum beli atau ikut event lari.',
+      durationOptions: [
+        RentalDurationOption(
+          label: '1 Hari',
+          unitLabel: 'hari',
+          price: 85000,
+        ),
+        RentalDurationOption(
+          label: '3 Hari',
+          unitLabel: '3 hari',
+          price: 230000,
+        ),
+        RentalDurationOption(
+          label: '1 Minggu',
+          unitLabel: 'minggu',
+          price: 480000,
+          badgeText: 'Hemat',
+        ),
+      ],
+      packageSummaryLabel: '2 Item Lengkap',
+      packageItems: [
+        PackageIncludeItem(
+          title: '1 Pasang Nike Alphafly 3 (EU 42)',
+          subtitle: 'Sudah dicuci higienis & disemprot anti-bakteri',
+          icon: Icons.directions_run_rounded,
+        ),
+        PackageIncludeItem(
+          title: '1x Tas Sepatu & Silica Gel',
+          subtitle: 'Praktis dibawa ke venue race',
+          icon: Icons.work_outline_rounded,
+        ),
+      ],
+      reviews: [
+        RentalReview(
+          reviewerName: 'Reza Mahendra',
+          initials: 'RM',
+          timeAgo: '4 hari lalu',
+          rating: 5.0,
+          comment:
+              'Bantu banget buat tembus PB di Half Marathon! Sol masih empuk dan sepatu wangi bersih.',
+        ),
+      ],
+    ),
+    RentalItem(
+      id: 'salomon-x-ultra-4',
+      name: 'Salomon X Ultra 4',
+      fullName: 'Sepatu Gunung Salomon X Ultra 4 GTX (Size 43)',
+      category: 'Sepatu',
+      imageAsset: 'assets/images/salomon_x_ultra_4.jpg',
+      galleryAssets: [
+        'assets/images/salomon_x_ultra_4.jpg',
+      ],
+      rating: 4.8,
+      rentCount: 27,
+      pricePerDay: 55000,
+      priceLabel: 'Rp55rb',
+      depositAmount: 200000,
+      isOfficialGear: false,
+      description:
+          'Sepatu hiking waterproof Gore-Tex ukuran EU 43 (27.5 cm) milik pribadi. Grip Contagrip kuat di jalur basah dan berbatu, pas untuk naik gunung akhir pekan.',
+      durationOptions: [
+        RentalDurationOption(
+          label: '1 Hari',
+          unitLabel: 'hari',
+          price: 55000,
+        ),
+        RentalDurationOption(
+          label: '3 Hari',
+          unitLabel: '3 hari',
+          price: 150000,
+        ),
+        RentalDurationOption(
+          label: '1 Minggu',
+          unitLabel: 'minggu',
+          price: 310000,
+          badgeText: 'Hemat',
+        ),
+      ],
+      packageSummaryLabel: '2 Item Lengkap',
+      packageItems: [
+        PackageIncludeItem(
+          title: '1 Pasang Salomon X Ultra 4 (EU 43)',
+          subtitle: 'Dicuci bersih bebas lumpur & cepat kering',
+          icon: Icons.hiking_rounded,
+        ),
+        PackageIncludeItem(
+          title: '1x Gaiter Pendek & Dry Bag',
+          subtitle: 'Melindungi dari kerikil dan hujan',
+          icon: Icons.backpack_outlined,
+        ),
+      ],
+      reviews: [
+        RentalReview(
+          reviewerName: 'Ilham Fauzi',
+          initials: 'IF',
+          timeAgo: '1 minggu lalu',
+          rating: 5.0,
+          comment:
+              'Dipakai ke Gunung Prau pas hujan tetap kering dan gak licin sama sekali.',
+        ),
+      ],
+    ),
+    RentalItem(
+      id: 'oxford-kulit-pria',
+      name: 'Sepatu Oxford Kulit',
+      fullName: 'Sepatu Formal Oxford Kulit Asli (Size 42)',
+      category: 'Sepatu',
+      imageAsset: 'assets/images/oxford_kulit.jpg',
+      galleryAssets: [
+        'assets/images/oxford_kulit.jpg',
+      ],
+      rating: 4.7,
+      rentCount: 16,
+      pricePerDay: 45000,
+      priceLabel: 'Rp45rb',
+      depositAmount: 150000,
+      isOfficialGear: false,
+      description:
+          'Sepatu formal pria model Oxford kulit cokelat tua ukuran EU 42. Sudah disemir mengilap, cocok untuk wisuda, lamaran, atau meeting penting tanpa harus beli baru.',
+      durationOptions: [
+        RentalDurationOption(
+          label: '1 Hari',
+          unitLabel: 'hari',
+          price: 45000,
+        ),
+        RentalDurationOption(
+          label: '3 Hari',
+          unitLabel: '3 hari',
+          price: 120000,
+        ),
+        RentalDurationOption(
+          label: '1 Minggu',
+          unitLabel: 'minggu',
+          price: 250000,
+          badgeText: 'Hemat',
+        ),
+      ],
+      packageSummaryLabel: '3 Item Lengkap',
+      packageItems: [
+        PackageIncludeItem(
+          title: '1 Pasang Sepatu Oxford Kulit (EU 42)',
+          subtitle: 'Insole empuk & sudah disemir rapi',
+          icon: Icons.work_outline_rounded,
+        ),
+        PackageIncludeItem(
+          title: '1x Shoe Horn & Dust Bag',
+          subtitle: 'Memudahkan pemakaian & penyimpanan',
+          icon: Icons.check_circle_outline_rounded,
+        ),
+      ],
+      reviews: [
+        RentalReview(
+          reviewerName: 'Andika Putra',
+          initials: 'AP',
+          timeAgo: '5 hari lalu',
+          rating: 5.0,
+          comment:
+              'Pas banget buat acara wisuda kemarin, kulitnya mengilap dan nyaman dipakai seharian.',
+        ),
+      ],
+    ),
+    RentalItem(
+      id: 'bullpadel-vertex-04',
+      name: 'Bullpadel Vertex 04',
+      fullName: 'Raket Padel Bullpadel Vertex 04 Carbon',
+      category: 'Olahraga',
+      imageAsset: 'assets/images/raket_padel.jpg',
+      galleryAssets: [
+        'assets/images/raket_padel.jpg',
+      ],
+      rating: 4.9,
+      rentCount: 38,
+      pricePerDay: 90000,
+      priceLabel: 'Rp90rb',
+      depositAmount: 300000,
+      isOfficialGear: false,
+      description:
+          'Raket padel performa tinggi berbahan 12K carbon milik pribadi. Overgrip baru dipasang, cocok buat main bareng teman atau latihan sebelum punya raket sendiri.',
+      durationOptions: [
+        RentalDurationOption(
+          label: '1 Hari',
+          unitLabel: 'hari',
+          price: 90000,
+        ),
+        RentalDurationOption(
+          label: '3 Hari',
+          unitLabel: '3 hari',
+          price: 240000,
+        ),
+        RentalDurationOption(
+          label: '1 Minggu',
+          unitLabel: 'minggu',
+          price: 500000,
+          badgeText: 'Hemat',
+        ),
+      ],
+      packageSummaryLabel: '3 Item Lengkap',
+      packageItems: [
+        PackageIncludeItem(
+          title: '1x Raket Bullpadel Vertex 04',
+          subtitle: 'Frame bebas retak & overgrip baru',
+          icon: Icons.sports_tennis_rounded,
+        ),
+        PackageIncludeItem(
+          title: '1x Tabung Isi 3 Bola Padel',
+          subtitle: 'Tekanan bola masih kencang siap tanding',
+          icon: Icons.sports_baseball_outlined,
+        ),
+        PackageIncludeItem(
+          title: '1x Tas Padel Thermal',
+          subtitle: 'Melindungi raket dari panas berlebih',
+          icon: Icons.work_outline_rounded,
+        ),
+      ],
+      reviews: [
+        RentalReview(
+          reviewerName: 'Tania Larasati',
+          initials: 'TL',
+          timeAgo: '2 hari lalu',
+          rating: 5.0,
+          comment:
+              'Power smash-nya mantap dan sudah bonus bola padel juga. Hemat daripada sewa di lapangan.',
+        ),
+      ],
+    ),
+    RentalItem(
+      id: 'wilson-blade-98',
+      name: 'Wilson Blade 98 v9',
+      fullName: 'Raket Tenis Wilson Blade 98 16x19 v9',
+      category: 'Olahraga',
+      imageAsset: 'assets/images/raket_tenis.jpg',
+      galleryAssets: [
+        'assets/images/raket_tenis.jpg',
+      ],
+      rating: 4.8,
+      rentCount: 29,
+      pricePerDay: 70000,
+      priceLabel: 'Rp70rb',
+      depositAmount: 250000,
+      isOfficialGear: false,
+      description:
+          'Raket tenis Wilson Blade 98 v9 grip L2 (4 1/4) dengan senar Luxilon ALU Power 52 lbs. Kontrol sangat presisi untuk pemain intermediate hingga advanced.',
+      durationOptions: [
+        RentalDurationOption(
+          label: '1 Hari',
+          unitLabel: 'hari',
+          price: 70000,
+        ),
+        RentalDurationOption(
+          label: '3 Hari',
+          unitLabel: '3 hari',
+          price: 190000,
+        ),
+        RentalDurationOption(
+          label: '1 Minggu',
+          unitLabel: 'minggu',
+          price: 390000,
+          badgeText: 'Hemat',
+        ),
+      ],
+      packageSummaryLabel: '3 Item Lengkap',
+      packageItems: [
+        PackageIncludeItem(
+          title: '1x Raket Wilson Blade 98 v9',
+          subtitle: 'Senar kencang & dampener terpasang',
+          icon: Icons.sports_tennis_rounded,
+        ),
+        PackageIncludeItem(
+          title: '1x Kaleng 3 Bola Tenis',
+          subtitle: 'Siap dipakai sparing atau latihan',
+          icon: Icons.sports_baseball_outlined,
+        ),
+        PackageIncludeItem(
+          title: '1x Cover Raket Wilson',
+          subtitle: 'Mudah diselempangkan saat bawa motor',
+          icon: Icons.work_outline_rounded,
+        ),
+      ],
+      reviews: [
+        RentalReview(
+          reviewerName: 'Dito Pradipta',
+          initials: 'DP',
+          timeAgo: '3 hari lalu',
+          rating: 5.0,
+          comment:
+              'Feel pukulannya enak banget dan senarnya masih segar. Sangat terbantu buat coba sebelum beli.',
+        ),
+      ],
+    ),
+    RentalItem(
+      id: 'taylormade-stealth-golf',
+      name: 'TaylorMade Stealth',
+      fullName: 'Full Set Stick Golf TaylorMade Stealth + Stand Bag',
+      category: 'Olahraga',
+      imageAsset: 'assets/images/golf_set.jpg',
+      galleryAssets: [
+        'assets/images/golf_set.jpg',
+      ],
+      rating: 4.9,
+      rentCount: 15,
+      pricePerDay: 220000,
+      priceLabel: 'Rp220rb',
+      depositAmount: 600000,
+      isOfficialGear: false,
+      description:
+          'Set lengkap stick golf tangan kanan (Driver, Wood, Iron 5-PW, Sand Wedge, Putter) milik pribadi dalam stand bag ringan. Cocok untuk driving range atau 18-hole.',
+      durationOptions: [
+        RentalDurationOption(
+          label: '1 Hari',
+          unitLabel: 'hari',
+          price: 220000,
+        ),
+        RentalDurationOption(
+          label: '3 Hari',
+          unitLabel: '3 hari',
+          price: 600000,
+        ),
+        RentalDurationOption(
+          label: '1 Minggu',
+          unitLabel: 'minggu',
+          price: 1250000,
+          badgeText: 'Hemat',
+        ),
+      ],
+      packageSummaryLabel: '3 Item Lengkap',
+      packageItems: [
+        PackageIncludeItem(
+          title: '12x Stick Golf TaylorMade Stealth',
+          subtitle: 'Grip bersih & headcover lengkap',
+          icon: Icons.golf_course_rounded,
+        ),
+        PackageIncludeItem(
+          title: '1x Stand Bag + Rain Hood',
+          subtitle: 'Ringan dan kokoh berdiri di lapangan',
+          icon: Icons.work_outline_rounded,
+        ),
+        PackageIncludeItem(
+          title: '6x Bola Golf & Tee Kayu',
+          subtitle: 'Bonus siap pakai untuk tee-off',
+          icon: Icons.sports_golf_rounded,
+        ),
+      ],
+      reviews: [
+        RentalReview(
+          reviewerName: 'Hendra Wijaya',
+          initials: 'HW',
+          timeAgo: '1 minggu lalu',
+          rating: 5.0,
+          comment:
+              'Setnya lengkap dan mulus, jauh lebih hemat dibanding sewa di clubhouse.',
+        ),
+      ],
+    ),
+    RentalItem(
+      id: 'nintendo-switch-oled',
+      name: 'Nintendo Switch OLED',
+      fullName: 'Nintendo Switch OLED White + 2 Game Party',
+      category: 'Elektronik',
+      imageAsset: 'assets/images/switch_oled.jpg',
+      galleryAssets: [
+        'assets/images/switch_oled.jpg',
+      ],
+      rating: 5.0,
+      rentCount: 47,
+      pricePerDay: 65000,
+      priceLabel: 'Rp65rb',
+      depositAmount: 300000,
+      isOfficialGear: false,
+      description:
+          'Konsol Nintendo Switch OLED pribadi lengkap dengan dock TV dan game party (Mario Kart 8 & Overcooked). Seru untuk nongkrong, staycation, atau perjalanan jauh.',
+      durationOptions: [
+        RentalDurationOption(
+          label: '1 Hari',
+          unitLabel: 'hari',
+          price: 65000,
+        ),
+        RentalDurationOption(
+          label: '3 Hari',
+          unitLabel: '3 hari',
+          price: 175000,
+        ),
+        RentalDurationOption(
+          label: '1 Minggu',
+          unitLabel: 'minggu',
+          price: 370000,
+          badgeText: 'Hemat',
+        ),
+      ],
+      packageSummaryLabel: '4 Item Lengkap',
+      packageItems: [
+        PackageIncludeItem(
+          title: '1x Console Nintendo Switch OLED',
+          subtitle: 'Layar mulus terpasang tempered glass',
+          icon: Icons.sports_esports_outlined,
+        ),
+        PackageIncludeItem(
+          title: '2x Pasang Joy-Con + Strap',
+          subtitle: 'Bisa main bareng hingga 4 orang',
+          icon: Icons.gamepad_outlined,
+        ),
+        PackageIncludeItem(
+          title: '1x TV Dock, Kabel HDMI & Charger',
+          subtitle: 'Tinggal colok ke TV kamar atau hotel',
+          icon: Icons.cable_rounded,
+        ),
+      ],
+      reviews: [
+        RentalReview(
+          reviewerName: 'Naufal Hakim',
+          initials: 'NH',
+          timeAgo: '2 hari lalu',
+          rating: 5.0,
+          comment:
+              'Seru banget buat mabar pas staycation! Joy-Con aman gak ada drift sama sekali.',
+        ),
+      ],
+    ),
+    RentalItem(
+      id: 'paddle-board-sup',
+      name: "Paddle Board SUP 10'6\"",
+      fullName: "Inflatable Stand-Up Paddle Board 10'6\" Full Kit",
+      category: 'Olahraga',
+      imageAsset: 'assets/images/paddle_board.jpg',
+      galleryAssets: [
+        'assets/images/paddle_board.jpg',
+      ],
+      rating: 4.8,
+      rentCount: 21,
+      pricePerDay: 130000,
+      priceLabel: 'Rp130rb',
+      depositAmount: 350000,
+      isOfficialGear: false,
+      description:
+          'Papan Stand-Up Paddle (SUP) tiup milik pribadi yang mudah dibawa dalam tas ransel. Stabil untuk pemula di pantai tenang, danau, atau kolam besar.',
+      durationOptions: [
+        RentalDurationOption(
+          label: '1 Hari',
+          unitLabel: 'hari',
+          price: 130000,
+        ),
+        RentalDurationOption(
+          label: '3 Hari',
+          unitLabel: '3 hari',
+          price: 350000,
+        ),
+        RentalDurationOption(
+          label: '1 Minggu',
+          unitLabel: 'minggu',
+          price: 750000,
+          badgeText: 'Hemat',
+        ),
+      ],
+      packageSummaryLabel: '4 Item Lengkap',
+      packageItems: [
+        PackageIncludeItem(
+          title: '1x Papan SUP Tiup + Fin Lepas-Pasang',
+          subtitle: 'Daya tahan hingga 140 kg, anti bocor',
+          icon: Icons.surfing_rounded,
+        ),
+        PackageIncludeItem(
+          title: '1x Dayung Aluminium & Ankle Leash',
+          subtitle: 'Panjang dayung bisa diatur sesuai tinggi badan',
+          icon: Icons.rowing_rounded,
+        ),
+        PackageIncludeItem(
+          title: '1x Pompa Manual Dual-Action & Ransel',
+          subtitle: 'Cepat mengembang dalam 8 menit',
+          icon: Icons.backpack_outlined,
+        ),
+      ],
+      reviews: [
+        RentalReview(
+          reviewerName: 'Clara Oktavia',
+          initials: 'CO',
+          timeAgo: '6 hari lalu',
+          rating: 5.0,
+          comment:
+              'Masuk bagasi mobil dengan mudah dan papannya sangat stabil buat pemula.',
         ),
       ],
     ),
