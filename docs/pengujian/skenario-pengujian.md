@@ -5,13 +5,13 @@ Pengujian ditujukan kepada calon pengguna aplikasi PinjamYuk. Target peserta pen
 
 # 1. Skenario Pengujian
 # T1 – Mencari Barang pada Katalog
-**a. Instruksi kepada pengguna:**
+# **a. Instruksi kepada pengguna:**
 "Silakan buka aplikasi PinjamYuk. Coba cari barang yang ingin anda sewa melalui halaman katalog."
-**b. Kriteria keberhasilan:**
+# **b. Kriteria keberhasilan:**
 - Pengguna berhasil membuka halaman katalog.
 - Pengguna berhasil menemukan barang yang ingin disewa.
 - Pengguna dapat memahami informasi singkat barang yang ditampilkan.
-**c. Titik akhir:**
+# **c. Titik akhir:**
  Pengguna berhasil menemukan barang pada halaman katalog.
 
 # T2 – Melihat Detail Barang
