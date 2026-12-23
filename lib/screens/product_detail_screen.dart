@@ -225,12 +225,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       color: c.primary,
                     ),
                     const SizedBox(width: 6),
-                    Text(
-                      '${_formatShortDate(dateRange.start)} - ${_formatShortDate(dateRange.end)} (${duration.label})',
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
-                        color: c.primary,
+                    Expanded(
+                      child: Text(
+                        '${_formatShortDate(dateRange.start)} - ${_formatShortDate(dateRange.end)} (${duration.label})',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: c.primary,
+                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],

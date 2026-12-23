@@ -142,7 +142,7 @@ void main() {
     expect(find.text('#PY-20241019-12'), findsOneWidget);
     expect(find.text('#PY-20240928-03'), findsOneWidget);
 
-    // Pay awaiting order
+    // Pay awaiting order (Step 1: pick QRIS -> Step 2: QR code appears -> confirm)
     final payButton = find.text('Bayar Sekarang');
     await tester.ensureVisible(payButton);
     await tester.pumpAndSettle();
@@ -152,7 +152,19 @@ void main() {
     await tester.tap(find.text('QRIS Instan'));
     await tester.pumpAndSettle();
 
+    // Verify QRIS instruction & QR step is shown and order is NOT paid yet
+    expect(find.text('QRIS • PINJAMYUK DIRECT'), findsOneWidget);
+    expect(find.text('Saya Sudah Bayar'), findsOneWidget);
+    expect(find.text('Sedang Disewa'), findsOneWidget);
+
+    await tester.tap(find.text('Saya Sudah Bayar'));
+    await tester.pumpAndSettle();
+
     expect(find.text('Sedang Disewa'), findsNWidgets(2));
+    expect(
+      find.text('Pembayaran via QRIS Instan berhasil! Pesanan sedang aktif.'),
+      findsOneWidget,
+    );
 
     // Filter to Selesai
     final selesaiChip = find.text('Selesai');
@@ -397,7 +409,7 @@ void main() {
   testWidgets('Calendar 10-day selection updates duration card, bottom bar, confirmation bill, and order', (
     WidgetTester tester,
   ) async {
-    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.binding.setSurfaceSize(const Size(412, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
     await tester.pumpWidget(const PinjamYukApp());
@@ -455,5 +467,52 @@ void main() {
     expect(find.text('Pesanan Saya'), findsOneWidget);
     expect(find.textContaining('10 Hari ('), findsOneWidget);
     expect(find.text('Rp760.000'), findsOneWidget);
+  });
+
+  testWidgets('Payment flow supports BCA Virtual Account and GoPay/OVO confirmation steps', (
+    WidgetTester tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(const PinjamYukApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Pesanan'));
+    await tester.pumpAndSettle();
+
+    final payButton = find.text('Bayar Sekarang');
+    await tester.ensureVisible(payButton);
+    await tester.pumpAndSettle();
+    await tester.tap(payButton);
+    await tester.pumpAndSettle();
+
+    // Check BCA Virtual Account step 2
+    await tester.tap(find.text('BCA Virtual Account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nomor Virtual Account BCA'), findsOneWidget);
+    expect(find.text('Konfirmasi Sudah Transfer'), findsOneWidget);
+
+    // Go back to method picker and select GoPay / OVO
+    await tester.tap(find.byTooltip('Ganti metode'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('GoPay / OVO'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pilih Aplikasi E-Wallet'), findsOneWidget);
+    expect(find.text('Bayar dengan GoPay'), findsOneWidget);
+
+    await tester.tap(find.text('OVO'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bayar dengan OVO'), findsOneWidget);
+
+    await tester.tap(find.text('Bayar dengan OVO'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Pembayaran via OVO berhasil! Pesanan sedang aktif.'),
+      findsOneWidget,
+    );
+    expect(find.text('Sedang Disewa'), findsNWidgets(2));
   });
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:pinjam_yuk/models/rental_item.dart';
 import 'package:pinjam_yuk/models/rental_order.dart';
 import 'package:pinjam_yuk/screens/help_center_screen.dart';
 import 'package:pinjam_yuk/screens/product_detail_screen.dart';
@@ -8,6 +7,7 @@ import 'package:pinjam_yuk/theme/app_colors.dart';
 import 'package:pinjam_yuk/widgets/app_sheets.dart';
 import 'package:pinjam_yuk/widgets/home_top_bar.dart';
 import 'package:pinjam_yuk/widgets/order_card.dart';
+import 'package:pinjam_yuk/widgets/payment_sheets.dart';
 
 enum _OrderFilterTab {
   all,
@@ -81,82 +81,17 @@ class _OrdersScreenState extends State<OrdersScreen> {
   }
 
   Future<void> _handlePayment(RentalOrder order) async {
-    final method = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: context.appColors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (context) {
-        final c = context.appColors;
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: c.border,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Bayar ${order.orderId}',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  color: c.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'Total tagihan: ${RentalItem.formatRupiah(order.totalAmount)}',
-                style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w600,
-                  color: c.primary,
-                ),
-              ),
-              const SizedBox(height: 12),
-              for (final m in const [
-                'QRIS Instan',
-                'BCA Virtual Account',
-                'GoPay / OVO',
-              ])
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    Icons.account_balance_wallet_outlined,
-                    color: c.primary,
-                  ),
-                  title: Text(
-                    m,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: c.textPrimary,
-                    ),
-                  ),
-                  trailing: Icon(
-                    Icons.chevron_right_rounded,
-                    color: c.textSecondary,
-                  ),
-                  onTap: () => Navigator.of(context).pop(m),
-                ),
-            ],
-          ),
-        );
-      },
+    final completedMethod = await showPaymentFlowSheet(
+      context,
+      order: order,
+      userPhone: widget.controller.profile.phone,
     );
 
-    if (method != null && mounted) {
+    if (completedMethod != null && mounted) {
       widget.controller.payOrder(order.orderId);
-      _showSnackBar('Pembayaran via $method berhasil! Pesanan sedang aktif.');
+      _showSnackBar(
+        'Pembayaran via $completedMethod berhasil! Pesanan sedang aktif.',
+      );
     }
   }
 
