@@ -47,8 +47,8 @@ class UserProfile {
   }
 
   static final UserProfile defaultProfile = UserProfile(
-    name: 'Benny',
-    email: 'benn@gmail.com',
+    name: 'Zela',
+    email: 'zelafrisda@gmail.com',
     phone: '+62 812-3456-7890',
     address: 'Jl. Kemang Raya No. 12, Jakarta Selatan',
     gender: 'Perempuan',
