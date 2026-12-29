@@ -14,7 +14,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('PinjamYuk'), findsOneWidget);
-    expect(find.text('Halo, Benny!'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName ==
+                'assets/images/PinjamYuk.png',
+      ),
+      findsAtLeastNWidgets(1),
+    );
+    expect(find.text('Halo, Zela!'), findsOneWidget);
     expect(find.text('Terverifikasi'), findsOneWidget);
     expect(find.text('Butuh barang tanpa harus\nbeli?'), findsOneWidget);
     expect(find.text('Kategori Pilihan'), findsOneWidget);
@@ -189,8 +199,8 @@ void main() {
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Benny'), findsOneWidget);
-    expect(find.text('benn@gmail.com'), findsOneWidget);
+    expect(find.text('Zela'), findsOneWidget);
+    expect(find.text('zelafrisda@gmail.com'), findsOneWidget);
     expect(find.text('2'), findsOneWidget);
     expect(find.text('PinjamYuk v2.4.1'), findsOneWidget);
 
@@ -373,7 +383,7 @@ void main() {
 
     expect(find.text('Ulasan Tenda Arpenaz 4.1'), findsOneWidget);
     expect(find.text('Dimas Pratama'), findsOneWidget);
-    expect(find.text('Benny'), findsNWidgets(2));
+    expect(find.text('Zela'), findsNWidgets(2));
     expect(find.text('5.0'), findsOneWidget);
   });
 

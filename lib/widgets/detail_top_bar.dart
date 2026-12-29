@@ -24,9 +24,7 @@ class DetailTopBar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: c.surface,
-        border: Border(
-          bottom: BorderSide(color: c.cardBorder, width: 1),
-        ),
+        border: Border(bottom: BorderSide(color: c.cardBorder, width: 1)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: Row(
@@ -42,21 +40,26 @@ class DetailTopBar extends StatelessWidget {
             tooltip: 'Kembali',
           ),
           Container(
-            width: 30,
-            height: 30,
+            width: 32,
+            height: 32,
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [c.primaryLight, c.primaryDark],
-              ),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(9),
+              border: Border.all(color: c.cardBorder),
             ),
-            child: const Center(
-              child: Icon(
-                Icons.people_alt_rounded,
-                color: Colors.white,
-                size: 18,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Padding(
+                padding: const EdgeInsets.all(2),
+                child: Image.asset(
+                  'assets/images/PinjamYuk.png',
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, _, _) => Icon(
+                    Icons.people_alt_rounded,
+                    color: c.primary,
+                    size: 18,
+                  ),
+                ),
               ),
             ),
           ),
@@ -76,9 +79,7 @@ class DetailTopBar extends StatelessWidget {
             IconButton(
               onPressed: onToggleTheme,
               icon: Icon(
-                isDarkMode
-                    ? Icons.light_mode_rounded
-                    : Icons.dark_mode_rounded,
+                isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
                 color: isDarkMode ? c.warning : c.textSecondary,
                 size: 20,
               ),
@@ -87,11 +88,7 @@ class DetailTopBar extends StatelessWidget {
             ),
           IconButton(
             onPressed: onShareTap,
-            icon: Icon(
-              Icons.share_outlined,
-              color: c.textSecondary,
-              size: 20,
-            ),
+            icon: Icon(Icons.share_outlined, color: c.textSecondary, size: 20),
             splashRadius: 20,
             tooltip: 'Bagikan',
           ),

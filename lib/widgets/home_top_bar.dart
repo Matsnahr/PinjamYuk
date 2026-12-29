@@ -22,9 +22,7 @@ class HomeTopBar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: c.surface,
-        border: Border(
-          bottom: BorderSide(color: c.cardBorder, width: 1),
-        ),
+        border: Border(bottom: BorderSide(color: c.cardBorder, width: 1)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
@@ -33,36 +31,55 @@ class HomeTopBar extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [c.primaryLight, c.primaryDark],
-              ),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(11),
+              border: Border.all(color: c.cardBorder),
               boxShadow: [
                 BoxShadow(
-                  color: c.primary.withValues(alpha: 0.28),
+                  color: c.primary.withValues(alpha: 0.16),
                   blurRadius: 8,
                   offset: const Offset(0, 3),
                 ),
               ],
             ),
-            child: const Center(
-              child: Icon(
-                Icons.people_alt_rounded,
-                color: Colors.white,
-                size: 20,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Padding(
+                padding: const EdgeInsets.all(2),
+                child: Image.asset(
+                  'assets/images/PinjamYuk.png',
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, _, _) => Icon(
+                    Icons.people_alt_rounded,
+                    color: c.primary,
+                    size: 20,
+                  ),
+                ),
               ),
             ),
           ),
           const SizedBox(width: 10),
-          Text(
-            'PinjamYuk',
-            style: TextStyle(
-              fontSize: 18.5,
-              fontWeight: FontWeight.w800,
-              color: c.primary,
-              letterSpacing: -0.4,
+          Text.rich(
+            TextSpan(
+              style: TextStyle(
+                fontSize: 18.5,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.4,
+              ),
+              children: [
+                TextSpan(
+                  text: 'Pinjam',
+                  style: TextStyle(color: c.primary),
+                ),
+                TextSpan(
+                  text: 'Yuk',
+                  style: TextStyle(
+                    color: c.isDark
+                        ? const Color(0xFFFB923C)
+                        : const Color(0xFFF97316),
+                  ),
+                ),
+              ],
             ),
           ),
           const Spacer(),

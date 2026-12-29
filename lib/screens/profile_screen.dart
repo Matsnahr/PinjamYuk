@@ -290,9 +290,50 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(20),
                                     ),
-                                    title: Text(
-                                      'PinjamYuk v2.4.1',
-                                      style: TextStyle(color: c.textPrimary),
+                                    title: Row(
+                                      children: [
+                                        Container(
+                                          width: 36,
+                                          height: 36,
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                            border: Border.all(
+                                              color: c.cardBorder,
+                                            ),
+                                          ),
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              9,
+                                            ),
+                                            child: Padding(
+                                              padding: const EdgeInsets.all(2),
+                                              child: Image.asset(
+                                                'assets/images/PinjamYuk.png',
+                                                fit: BoxFit.contain,
+                                                errorBuilder: (_, _, _) => Icon(
+                                                  Icons.people_alt_rounded,
+                                                  color: c.primary,
+                                                  size: 20,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: Text(
+                                            'PinjamYuk v2.4.1',
+                                            style: TextStyle(
+                                              color: c.textPrimary,
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                     content: Text(
                                       'Platform penyewaan barang komunitas terpercaya dengan perlindungan dana escrow dan jaminan unit siap pakai.',
@@ -453,10 +494,7 @@ class _ProfileHeaderCard extends StatelessWidget {
                 const SizedBox(height: 1),
                 Text(
                   email,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    color: c.textSecondary,
-                  ),
+                  style: TextStyle(fontSize: 12.5, color: c.textSecondary),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -517,11 +555,7 @@ class _ProfileHeaderCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          Icons.edit_outlined,
-                          size: 14,
-                          color: c.primary,
-                        ),
+                        Icon(Icons.edit_outlined, size: 14, color: c.primary),
                         const SizedBox(width: 4),
                         Text(
                           'Edit Profil',
@@ -586,11 +620,7 @@ class _ProfileStatCard extends StatelessWidget {
                 ),
                 if (showStar) ...[
                   const SizedBox(width: 2),
-                  Icon(
-                    Icons.star_rounded,
-                    size: 19,
-                    color: valueColor,
-                  ),
+                  Icon(Icons.star_rounded, size: 19, color: valueColor),
                 ],
               ],
             ),
@@ -599,10 +629,7 @@ class _ProfileStatCard extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 11,
-              color: c.textSecondary,
-            ),
+            style: TextStyle(fontSize: 11, color: c.textSecondary),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -645,10 +672,7 @@ class _ProfileMenuTile extends StatelessWidget {
             Container(
               width: 36,
               height: 36,
-              decoration: BoxDecoration(
-                color: iconBg,
-                shape: BoxShape.circle,
-              ),
+              decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
               child: Icon(icon, size: 18, color: iconColor),
             ),
             const SizedBox(width: 14),
@@ -687,11 +711,7 @@ class _ProfileMenuTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
               ],
-              Icon(
-                Icons.chevron_right_rounded,
-                size: 20,
-                color: c.textMuted,
-              ),
+              Icon(Icons.chevron_right_rounded, size: 20, color: c.textMuted),
             ],
           ],
         ),
