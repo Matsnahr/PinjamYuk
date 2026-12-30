@@ -20,5 +20,5 @@ PinjamYuk merupakan aplikasi penyewaan barang berbasis mobile yang memudahkan pe
 6. Membantu pengelolaan pengembalian barang penyewaan.
 
 ## Link Pendukung
-https://drive.google.com/drive/folders/16sp-TtBw-zoiXHXz7WxytRMm3Olwmf-C?usp=sharing
-pinjamyuk.vercel.app
+1. https://drive.google.com/drive/folders/16sp-TtBw-zoiXHXz7WxytRMm3Olwmf-C?usp=sharing
+2. https://pinjamyuk.vercel.app
